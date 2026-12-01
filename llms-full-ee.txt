@@ -15388,7 +15388,7 @@ Defaults to `""`
 
 **Enterprise only.** Enable a formatter for the access log. You can write your own pattern using the `custom` value, or you can use one of the predefined ones.
 
-Possible values are: `""` , `"default"` , `"httpdCommon"` , `"httpdCombine"` , `"json"` , `"custom"`
+Possible values are: `""` , `"default"` , `"httpdCommon"` , `"httpdCombined"` , `"json"` , `"custom"`
 
 Defaults to `""`
 
