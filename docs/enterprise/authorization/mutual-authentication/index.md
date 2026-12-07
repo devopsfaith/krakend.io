@@ -66,7 +66,9 @@ Defaults to `[4865,4866,4867]`
 
 ##### [`curve_preferences`](https://www.krakend.io/docs/enterprise/authorization/mutual-authentication/#curve_preferences "Click to copy link to curve_preferences") array
 
-The list of all the identifiers for the curve preferences. Use `23` for CurveP256, `24` for CurveP384 or `25` for CurveP521.
+The key exchange groups (curves) that KrakenD accepts from clients in the TLS handshake. Use `23` for P-256, `24` for P-384, `25` for P-521, and `29` for X25519. For post-quantum key exchange, add `4588` for X25519MLKEM768, `4587` for SecP256r1MLKEM768, `4589` for SecP384r1MLKEM1024, or `514` for MLKEM1024. The post-quantum groups work only in TLS 1.3, so keep a classic curve in the list for TLS 1.2 clients. The order doesn’t matter, because Go always prefers the post-quantum groups in the list.
+
+Example: `[4588,29,23,24,25]`
 
 Defaults to `[23,24,25]`
 

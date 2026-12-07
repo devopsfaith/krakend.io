@@ -70,7 +70,9 @@ Defaults to `[4865,4866,4867]`
 
 ##### [`curve_preferences`](https://www.krakend.io/docs/service-settings/tls/#curve_preferences "Click to copy link to curve_preferences") array
 
-The list of all the identifiers for the curve preferences. Use `23` for CurveP256, `24` for CurveP384 or `25` for CurveP521.
+The key exchange groups (curves) that KrakenD accepts from clients in the TLS handshake. Use `23` for P-256, `24` for P-384, `25` for P-521, and `29` for X25519. For post-quantum key exchange, add `4588` for X25519MLKEM768, `4587` for SecP256r1MLKEM768, `4589` for SecP384r1MLKEM1024, or `514` for MLKEM1024. The post-quantum groups work only in TLS 1.3, so keep a classic curve in the list for TLS 1.2 clients. The order doesn’t matter, because Go always prefers the post-quantum groups in the list.
+
+Example: `[4588,29,23,24,25]`
 
 Defaults to `[23,24,25]`
 
@@ -224,7 +226,9 @@ The path to the private key you will use for mTLS connections.
 
 ##### [`curve_preferences`](https://www.krakend.io/docs/service-settings/tls/#curve_preferences "Click to copy link to curve_preferences") array
 
-The list of all the identifiers for the curve preferences. Use `23` for CurveP256, `24` for CurveP384 or `25` for CurveP521.
+The key exchange groups (curves) that KrakenD offers to your backends in the TLS handshake. Use `23` for P-256, `24` for P-384, `25` for P-521, and `29` for X25519. For post-quantum key exchange, add `4588` for X25519MLKEM768, `4587` for SecP256r1MLKEM768, `4589` for SecP384r1MLKEM1024, or `514` for MLKEM1024. The post-quantum groups work only in TLS 1.3, so keep a classic curve in the list for TLS 1.2 backends. The order doesn’t matter, because Go always prefers the post-quantum groups in the list.
+
+Example: `[4588,29,23,24,25]`
 
 Defaults to `[23,24,25]`
 
@@ -251,6 +255,60 @@ Possible values are: `"SSL3.0"` , `"TLS10"` , `"TLS11"` , `"TLS12"` , `"TLS13"`
 Defaults to `"TLS13"`
 
 Schema: [https://www.krakend.io/schema/v3.0/client\_tls.json](https://www.krakend.io/schema/v3.0/client_tls.json "JSON schema definition")
+
+## Post-Quantum Cryptography
+
+KrakenD supports **post-quantum cryptography** in the TLS key exchange, both when it listens to clients (`tls`) and when it connects to your backends (`client_tls`). The post-quantum groups combine a classic curve with ML-KEM, the key encapsulation mechanism standardized in [FIPS 203](https://csrc.nist.gov/pubs/fips/203/final). Use them to protect your traffic against attackers who record it today to decrypt it in the future with a quantum computer.
+
+To choose the groups that KrakenD negotiates, add their identifiers to the `curve_preferences` list:
+
+| Value  | Group              | Key exchange                                                                        |
+|--------|--------------------|-------------------------------------------------------------------------------------|
+| `4588` | X25519MLKEM768     | Hybrid post-quantum, the one that current browsers and OpenSSL 3.5 offer by default |
+| `4587` | SecP256r1MLKEM768  | Hybrid post-quantum                                                                 |
+| `4589` | SecP384r1MLKEM1024 | Hybrid post-quantum                                                                 |
+| `514`  | MLKEM1024          | Post-quantum only, not hybrid                                                       |
+| `29`   | X25519             | Classic                                                                             |
+| `23`   | P-256              | Classic                                                                             |
+| `24`   | P-384              | Classic                                                                             |
+| `25`   | P-521              | Classic                                                                             |
+
+For example, the following configuration negotiates X25519MLKEM768 with the clients and backends that support it, and the classic curves with the rest:
+
+```json
+{
+  "version": 4,
+  "tls": {
+    "keys": [
+      {
+        "public_key": "/path/to/cert.pem",
+        "private_key": "/path/to/key.pem"
+      }
+    ],
+    "curve_preferences": [4588, 29, 23, 24, 25]
+  },
+  "client_tls": {
+    "curve_preferences": [4588, 29, 23, 24, 25]
+  }
+}
+```
+
+The list declares the groups that KrakenD allows, not an order of preference: when the list includes post-quantum groups, KrakenD always prefers them over the classic curves. The post-quantum groups work only in TLS 1.3, so keep at least one classic curve in the list if you accept TLS 1.2 with `min_version`. KrakenD ignores any identifier it doesn’t support, without an error.
+
+To check the group that KrakenD negotiates, connect with OpenSSL 3.5 or later:
+
+Check the negotiated key exchange group 
+
+```
+$openssl s_client -connect localhost:8080 </dev/null 2>/dev/null | grep "Negotiated"
+Negotiated TLS1.3 group: X25519MLKEM768
+```
+
+When the `curve_preferences` list has only classic curves, OpenSSL shows a classic key exchange, like `Peer Temp Key: ECDH, prime256v1, 256 bits`, instead.
+
+Not every connection reads curve\_preferences
+
+Some connections that KrakenD opens don’t use the `tls` or `client_tls` settings, and negotiate the default groups of the Go runtime, which already include the post-quantum ones: for instance, the download of the JSON Web Key Sets in the [JWT validation](https://www.krakend.io/docs/authorization/jwt-validation/) and the connections of the [AMQP consumers](https://www.krakend.io/docs/backends/amqp-consumer/) and [AMQP producers](https://www.krakend.io/docs/backends/amqp-producer/). In Enterprise , a [backend with its own `client_tls`](https://www.krakend.io/docs/enterprise/backends/http-client/) replaces the one of the service, so declare its `curve_preferences` there too.
 
 ## Supporting older TLS 1.2 and below
 
