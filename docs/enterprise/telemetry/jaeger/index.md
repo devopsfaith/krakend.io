@@ -120,7 +120,7 @@ You can test this setup by running the **All in One** official Jaeger image and 
 version: "3"
 services:
   krakend:
-    image: krakend/krakend-ee:3.0.6
+    image: krakend/krakend-ee:3.0.7
     volumes:
       - "./:/etc/krakend"
     ports:
