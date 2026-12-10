@@ -4,23 +4,23 @@ Contact: hello@krakend.io
 
 
 /* TEAM */
-CEO: Albert Lombarte
+CEO, Co-founder: Albert Lombarte
 LinkedIn: https://www.linkedin.com/in/alombarte/
 
-CTO: Daniel López
+Chief Architect, Co-founder: Daniel López
 LinkedIn: https://www.linkedin.com/in/daniel-lopez-alarcon-09b54b31/
 
-CIO: Daniel Ortiz
+Head of Platform, Co-founder: Daniel Ortiz
 LinkedIn: https://www.linkedin.com/in/dortiz-krakend/
 
-CSO: Albert García
+CSO, Co-founder: Albert García
 LinkedIn: https://www.linkedin.com/in/obokaman/
+
+Head of Engineering: Jorge Tarrero
+LinkedIn: https://www.linkedin.com/in/jorge-tarrero-mart%C3%ADn-39731348/
 
 Senior Engineer: David Hontecillas
 LinkedIn: https://www.linkedin.com/in/hontecillas/
-
-Senior Engineer: Jorge Tarrero
-LinkedIn: https://www.linkedin.com/in/jorge-tarrero-mart%C3%ADn-39731348/
 
 Senior Engineer: Narcis Davins
 LinkedIn: https://www.linkedin.com/in/narcis-davins/
@@ -30,9 +30,6 @@ LinkedIn: https://www.linkedin.com/in/tonipinel/
 
 Finance Manager: Rute Paulo
 LinkedIn: https://www.linkedin.com/in/rutepaulo/
-
-Account Executive: Blerim Berisha
-LinkedIn: https://www.linkedin.com/in/blerimberisha/
 
 Partner Manager: Giovanna Martinez
 LinkedIn: https://www.linkedin.com/in/giovannadertonio/
