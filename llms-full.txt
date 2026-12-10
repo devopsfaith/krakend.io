@@ -15363,7 +15363,7 @@ To configure a gRPC server, you must define the services available and which met
 
 Each method is connected to one or more backends, which do not need to be gRPC.
 
-The example below reads Protobuff definitions from the local folder `./grpc/definitions` and decides to expose the method `FindFlight` service that belongs to the `flight_finder.Flights` service:
+The example below reads Protobuf definitions from the local folder `./grpc/definitions` and exposes the `FindFlight` method of the `flight_finder.Flights` service:
 
 ```json
 {
@@ -15510,7 +15510,7 @@ Schema: [https://www.krakend.io/schema/v3.0/grpc.json](https://www.krakend.io/sc
 
 If your gRPC server requires authenticated users using JWT, then you need to add the information to the gRPC server under the `extra_config` of the method, exactly as you do for [JWT validation in endpoints](https://www.krakend.io/docs/enterprise/authorization/jwt-validation/).
 
-Here is an example, notide the placement of the `auth/validator` namespace:
+Here is an example, notice the placement of the `auth/validator` namespace:
 
 ```json
 {
@@ -15542,7 +15542,10 @@ Here is an example, notide the placement of the `auth/validator` namespace:
                       "admin"
                     ],
                     "jwk_url": "https://identity.example.com/.well-known/jwks.json",
-                    "cache": true
+                    "cache": true,
+                    "propagate_claims": [
+                      ["sub", "x-user"]
+                    ]
                   }
                 },
                 "payload_params": {
@@ -15570,6 +15573,16 @@ Here is an example, notide the placement of the `auth/validator` namespace:
   }
 }
 ```
+
+KrakenD validates the token before calling the backends. It adds each claim listed in `propagate_claims` to the request metadata, under its header name in lowercase, and replaces any value the client sent. To pass it to the backends, list that lowercase name in the `input_headers` of the method, or use `*`. In this example, the backend gets the `sub` claim of the token in the `x-user` metadata, since the method passes all metadata with `"input_headers": ["*"]`.
+
+A call with a missing or invalid token gets the `Unauthenticated` status code, and a valid token without the required `roles` or `scopes` gets `PermissionDenied`.
+
+When the `auth/validator` configuration of a method is invalid, for instance a `jwk_url` over plain HTTP without `disable_jwk_security`, KrakenD logs the error at startup and does not register that method. Calls to it return `Unimplemented`, and the other methods keep working.
+
+gRPC server JWT validation before v3.0.7
+
+Versions before v3.0.7 return `Unauthenticated` also when a valid token lacks the required `roles` or `scopes`. They do not add the claims listed in `propagate_claims` to the metadata, so the backends only get the values the client sent. A validator that KrakenD cannot build, for instance one with an unknown `alg`, stops the gateway at startup instead of leaving the method out.
 
 ## gRPC server introspection
 
