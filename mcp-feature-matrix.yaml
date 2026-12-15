@@ -1,13 +1,13 @@
 sections:
-  - name: CI/CD, GitOps, and development tools
+  - name: CI/CD, GitOps, and Development Tools
     description: |
-      Command line tools to integrate in your GitOps pipelines.
+      Both editions validate and template your configuration. Enterprise adds extended flexible configuration, OpenAPI tooling, integration testing, and plugin tooling.
     features:
     - name: KrakenD Designer
       description: A visual tool to generate KrakenD configurations
       ee: false
       url: https://designer.krakend.io/
-    - name: Audit configuration
+    - name: Configuration security audit
       description: Check security and best practices recommendations of your configuration before going live
       ee: false
       url: /docs/enterprise/configuration/audit/
@@ -27,7 +27,7 @@ sections:
       description: Write the configuration in JSON, YAML, TOML, HCL and more.
       ee: false
       url: /docs/enterprise/configuration/supported-formats/
-    - name: Hot-reload in development
+    - name: Development hot-reload
       description: Speed up development with a specific container with hot-reload functionality
       ee: false
       url: /docs/enterprise/developer/hot-reload/
@@ -35,7 +35,7 @@ sections:
       description: Automatic validation as you type, showing documentation while hovering an attribute, explanation of errors, and autocompletion of properties
       ee: false
       url: /docs/enterprise/developer/ide-integration/
-    - name: Plugin builder
+    - name: Custom Go plugin builder
       description: A ready-to-use image to build your custom Go plugins and embed them in KrakenD
       ee: true
       url: /docs/enterprise/extending/writing-plugins/
@@ -65,36 +65,36 @@ sections:
       description: Start an API gateway from an OpenAPI definition file.
       ee: true
       url: /docs/enterprise/developer/openapi/
-    - name: Postman
+    - name: Postman collection generation
       namespaces:
         - documentation/postman
       description: Generate Postman collections during the CI/CD stage
       ee: true
       url: /docs/enterprise/developer/postman/
-    - name: DOT image generator
+    - name: Graphviz DOT generation
       description: Generate Graphviz images displaying your configuration logic
       ee: true
       url: /docs/enterprise/developer/config2dot/
-    - name: Dump to disk
+    - name: Request and response dump to disk
       description: Dump requests and responses into a files
       ee: true
       url: /docs/enterprise/backends/http-logger/
-  - name: Request and response transformation
+  - name: Request and Response Transformation
     description: |
-      KrakenD goes beyond the simple proxying to service and offers numerous ways to work with multiple data sources simultaneously.
+      Both editions support aggregation, Backend for Frontend patterns, response manipulation, and request validation. Enterprise adds Go template transformations, response validation, body extraction, and workflows.
     features:
-      - name: Backend For Frontend
+      - name: Backend for Frontend (BFF)
         description: Create an API consumption layer that provides aggregated "views" of several services and returns only the needed data
         ee: false
         url: /docs/enterprise/design/backend-for-frontend/
-      - name: Aggregation
+      - name: Multi-backend aggregation
         description: Create endpoints with data views aggregation from multiple APIs or services simultaneously
         url: /docs/enterprise/endpoints/response-manipulation/#aggregation-and-merging
-      - name: Data transformation
+      - name: Data transformation and filtering
         description: Filter, group, capture, rename, inject, and more on responses from services.
         ee: false
         url: /docs/enterprise/endpoints/response-manipulation/#filtering
-      - name: HTTP Cache headers (for CDN)
+      - name: HTTP cache headers for CDN integration
         description: Set automatically cache headers for CDN or intermediate caching
         ee: false
         url: /docs/enterprise/service-settings/http-server-settings/#cache_ttl
@@ -102,41 +102,41 @@ sections:
         description: Automatic output encoding and translation (XML, JSON, RSS, noop)
         ee: false
         url: /docs/enterprise/endpoints/content-types/
-      - name: Faster JSON decoding (fastjson)
+      - name: Optimized JSON decoding (fastjson)
         description: A speed-optimized JSON decoder for larger datasets and complex objects
         ee: true
         url: /docs/enterprise/backends/supported-encodings/
-      - name: Flatmap
+      - name: Flatmap transformations
         namespaces:
           - proxy
         description: Manipulate arrays and flatten objects from the response
         ee: false
         url: /docs/enterprise/backends/flatmap/
-      - name: Gzip compression
+      - name: Gzip response compression
         description: Output compression of responses in gzip format, with profiles that favor speed or smaller responses
         ee: true
         url: /docs/enterprise/service-settings/gzip/
-      - name: Request body extractor
+      - name: Request body extraction
         namespaces:
           - modifier/request-body-extractor
           - modifier/request-body-extractor/early
         description: Extract fields from the incoming request body and promote them to request headers or query strings at different stages of the pipeline
         ee: true
         url: /docs/enterprise/endpoints/request-body-extractor/
-      - name: Request manipulation using go templates (body generator)
+      - name: Request body generation with Go templates
         namespaces:
           - modifier/body-generator
           - modifier/request-body-generator
         description: Craft the body you send to a backend through templates, and injecting other values from the user request such as the original body, headers, querystrings or URL parameters.
         ee: true
         url: /docs/enterprise/backends/body-generator/
-      - name: Response manipulation using go templates
+      - name: Response transformation with Go templates
         namespaces:
           - modifier/response-body-generator
         description: Completely manipulate the response of a backend using Go templates before it is returned to the end-user.
         ee: true
         url: /docs/enterprise/backends/response-body-generator/
-      - name: Response manipulation with query language
+      - name: Query-language response manipulation
         namespaces:
           - modifier/jmespath
         description: Select, slice, filter, map, project, flatten, sort, and all sorts of operations through a javascript-like query language
@@ -148,7 +148,7 @@ sections:
         description: Modify the response of your services with regular expressions.
         ee: true
         url: /docs/enterprise/endpoints/content-replacer/
-      - name: Conditional request and responses (CEL)
+      - name: Request and response validation with CEL
         namespaces:
           - validation/cel
         description: Add validation rules to continue with the request or to return the response
@@ -166,19 +166,19 @@ sections:
         description: Validate the request body against a JSON schema
         ee: false
         url: /docs/enterprise/endpoints/json-schema/
-      - name: Martian (DSL)
+      - name: Martian request and response modifiers
         namespaces:
           - modifier/martian
         description: Statically transform requests and responses through a simple DSL definition
         ee: false
         url: /docs/enterprise/backends/martian/
-      - name: Multistrategy error handling
+      - name: Configurable error-handling strategies
         namespaces:
           - backend/http
         description: Override the policy of returning backend error details with different strategies (delegated, graceful degradation, forward, interpretation)
         ee: false
         url: /docs/enterprise/backends/detailed-errors/
-      - name: Cache
+      - name: Backend response caching
         namespaces:
           - qos/http-cache
         description: Store backend responses in memory to reduce the number of calls a user sends to the origin, reducing the network traffic and alleviating your services' pressure.
@@ -190,24 +190,24 @@ sections:
         description: Use the ouput of a previous call to be chained in the next call.
         ee: false
         url: /docs/enterprise/endpoints/sequential-proxy/
-      - name: Mocked data
+      - name: Mocked and static response data
         namespaces:
           - proxy
         description: Add static/stub data as replacement of failing responses or while you are scaffolding your project.
         ee: false
         url: /docs/enterprise/endpoints/static-proxy/
-      - name: Workflows
+      - name: Advanced API workflows
         namespaces:
           - workflow
         description: Create nested and dependent API consumption to complete a job
         ee: true
         url: /docs/enterprise/endpoints/workflows/
-  - name: Security
+  - name: API Gateway Security
     description: |
-      KrakenD is secure by default, and has a [zero-trust approach](/docs/design/zero-trust/). It also allows you to add and modify multiple options to protect you from hacking attempts.
+      Both editions support TLS, post-quantum key exchange, zero-trust parameter forwarding, CORS, and browser security headers. Enterprise adds the Security Policies Engine and a FIPS 140-3 cryptographic mode.
     features:
-      - name: FIPS-140-2 cryptography module
-        description: Binary with a FIPS 140-2 validated encryption module available
+      - name: FIPS 140-3 cryptographic mode
+        description: Run the cryptographic module in FIPS 140-3 mode
         ee: true
         url: /docs/enterprise/security/fips-140/
       - name: Security Policies Engine
@@ -224,29 +224,29 @@ sections:
         description: Quantum-safe TLS with hybrid ML-KEM key exchange (X25519MLKEM768) to protect traffic against harvest now, decrypt later attacks, for clients and backends.
         ee: false
         url: /docs/enterprise/service-settings/tls/#post-quantum-cryptography
-      - name: Zero-trust parameter forwarding
+      - name: Explicit, zero-trust parameter forwarding
         description: Explicit configuration for cookie, query-string, and headers forwarding
         ee: false
         url: /docs/enterprise/endpoints/parameter-forwarding/
-      - name: Restrict connections by host
+      - name: Host-based connection restrictions
         namespaces:
           - security/http
         description: Define a list of hosts that KrakenD should accept requests to.
         ee: false
         url: /docs/enterprise/service-settings/security/#restrict-connections-by-host
-      - name: Clickjacking protection
+      - name: Clickjacking protection headers
         namespaces:
           - security/http
         description: OWASP recommendations that add a frame-breaking strategy.
         ee: false
         url: /docs/enterprise/service-settings/security/#clickjacking-protection
-      - name: MIME-Sniffing prevention
+      - name: MIME-sniffing prevention headers
         namespaces:
           - security/http
         description: Prevent the user's browser from interpreting files as something else than declared by the content type
         ee: false
         url: /docs/enterprise/service-settings/security/#mime-sniffing-prevention
-      - name: Cross-site scripting (XSS) protection
+      - name: Legacy browser XSS protection headers
         namespaces:
           - security/http
         description: Enables the Cross-site scripting (XSS) filter in the user's browser.
@@ -258,20 +258,21 @@ sections:
         description: Web security policy mechanism to protect websites against protocol downgrade attacks and cookie hijacking
         ee: false
         url: /docs/enterprise/service-settings/security/#http-strict-transport-security-hsts
-      - name: CORS
+      - name: Cross-Origin Resource Sharing (CORS)
         namespaces:
           - security/cors
         description: Cross-origin resource sharing
         ee: false
         url: /docs/enterprise/service-settings/cors/
-  - name: Routing
-    description: Options to work with routing
+  - name: API Routing
+    description: |
+      Both editions route endpoints, proxy without transformation, mirror traffic, and route by JWT claims. Enterprise adds conditional and dynamic routing, wildcards, URL rewriting, fallback proxying, and virtual hosts.
     features:
-    - name: Noop proxy
+    - name: No-op proxy
       description: Proxy requests to a single backend without manipulation and preserving the response as is.
       ee: false
       url: /docs/enterprise/endpoints/no-op/
-    - name: Traffic shadowing/mirroring
+    - name: Traffic shadowing and mirroring
       namespaces:
         - proxy
       description: Test new backends in production by sending them copies of the traffic but ignore their responses.
@@ -281,11 +282,11 @@ sections:
       description: JSON Web Token processing to assemble the final upstream URL
       ee: false
       url: /docs/enterprise/endpoints/dynamic-routing/#routing-based-on-a-jwt-claim
-    - name: Catchall (Fallback upstream)
+    - name: Catch-all routing
       description: Receives all the traffic from routes and methods that do not resolve to any of the other existing endpoints in the configuration.
       ee: true
       url: /docs/enterprise/endpoints/catch-all/
-    - name: Header and query string based dynamic routing
+    - name: Dynamic routing based on headers and query strings
       description: Header and query string processing to assemble the final upstream URL
       ee: true
       url: /docs/enterprise/endpoints/dynamic-routing/
@@ -295,7 +296,7 @@ sections:
       description: Treat the backends of an endpoint as a prioritized list, calling the next one only when the previous one fails
       ee: true
       url: /docs/enterprise/endpoints/fallback-proxy/
-    - name: Conditional routing
+    - name: Conditional Routing
       namespaces:
         - backend/conditional
       description: Route requests to one or multiple backends based on request headers or custom policy expressions.
@@ -305,13 +306,13 @@ sections:
       description: "Create a single endpoint for a group of URLs sharing a common pattern (e.g.: `/foo/*`)."
       ee: true
       url: /docs/enterprise/endpoints/wildcard/
-    - name: URL rewrite
+    - name: URL rewriting
       namespaces:
         - plugin/http-server
       description: Define a set of URLs or regular expressions that are handled by an endpoint
       ee: true
       url: /docs/enterprise/endpoints/url-rewrite/
-    - name: Virtual Hosts
+    - name: Virtual hosts
       namespaces:
         - server/virtualhost
       description: Run different configurations of KrakenD endpoints based on the host accessing the server.
@@ -323,11 +324,11 @@ sections:
       description: Allow the end-user to follow redirects set by services instead of the gateway resolving them.
       ee: true
       url: /docs/enterprise/backends/client-redirect/
-  - name: Authorization and authentication
+  - name: Authentication and Authorization
     description: |
-      Authorization, authentication and related functionalities to protect your endpoints.
+      Both editions validate JWTs, integrate with OpenID Connect providers, and support mutual TLS. Enterprise adds API keys, basic and NTLM authentication, multiple identity providers per endpoint, and cloud signing.
     features:
-    - name: JWT, OpenID Connect, OAuth2
+    - name: JWT validation, OpenID Connect, and OAuth 2.0 integration
       description: Authorize tokens coming from third parties or your company identity provider, and apply business logic rules.
       ee: false
       url: /docs/enterprise/authorization/jwt-overview/
@@ -337,7 +338,7 @@ sections:
       description: A wrapper for your existing login endpoint that signs with your secret key the selected fields of the backend payload right before returning the content to the end-user.
       ee: false
       url: /docs/enterprise/authorization/jwt-signing/
-    - name: Client credentials
+    - name: OAuth 2.0 client credentials
       namespaces:
         - auth/client-credentials
       description: OAuth 2.0 Client Credentials Grant to automatically request access tokens before reaching the backend's protected resources.
@@ -349,19 +350,19 @@ sections:
       description: Authentication of requests based on .htpasswd files
       ee: true
       url: /docs/enterprise/authentication/basic-authentication/
-    - name: API keys
+    - name: API key authentication
       namespaces:
         - auth/api-keys
       description: Authenticate users with API keys in headers or query strings
       ee: true
       url: /docs/enterprise/authentication/api-keys/
-    - name: Token revocation bloom filter
+    - name: Token revocation using a Bloom filter
       namespaces:
         - auth/revoker
       description: An RPC listener that allows you to revoke JWT tokens
       ee: false
       url: /docs/enterprise/authorization/revoking-tokens/
-    - name: Revoke Server
+    - name: Centralized token revocation server
       namespaces:
         - auth/revoker
       description: An API to revoke tokens through all KrakenD nodes in a cluster
@@ -373,7 +374,7 @@ sections:
       description: Support validation of tokens originated in multiple identity providers, internal or external
       ee: true
       url: /docs/enterprise/authentication/multiple-identity-providers/
-    - name: mTLS
+    - name: Mutual TLS (mTLS)
       description: Mutual TLS authentication (mTLS) for authentication in business-to-business (B2B) applications where clients provide certificates to connect to KrakenD.
       ee: false
       url: /docs/enterprise/authorization/mutual-authentication/
@@ -383,81 +384,99 @@ sections:
       description: NT Login Manager Authentication against Window backends like Microsoft Dynamics.
       ee: true
       url: /docs/enterprise/authentication/ntlm/
-    - name: Google GCP Authentication
+    - name: Google Cloud service account authentication
       namespaces:
         - auth/gcp
       description: Service-to-service authentication using Google Cloud service accounts
       ee: true
       url: /docs/enterprise/authentication/gcloud/
-    - name: AWS SigV4 Authentication
+    - name: AWS Signature Version 4 authentication
       namespaces:
         - auth/aws-sigv4
       description: Service-to-service authentication using AWS SigV4 service accounts
       ee: true
       url: /docs/enterprise/authentication/aws-sigv4/
+    - name: Auth0 and Okta integration
+      namespaces:
+        - auth/validator
+      description: End-user validation, machine-to-machine, or gateway-to-machine communication using Auth0 or Okta.
+      ee: false
+      url: /docs/enterprise/authorization/auth0/
+    - name: Keycloak integration
+      namespaces:
+        - auth/validator
+      description: The Keycloak integration allows one of the many possible OpenID Connect different security options available in KrakenD.
+      ee: false
+      url: /docs/enterprise/authorization/keycloak/
+    - name: Microsoft Entra ID (Azure Active Directory) integration
+      namespaces:
+        - auth/validator
+      description: You can use Azure Active Directory and protect endpoints with its JWT integration.
+      ee: false
+      url: /docs/enterprise/authorization/jwt-validation/
   - name: AI Gateway
     description: |
-      Integrations with AI and LLM models
+      Connect LLM providers, route between models, inspect prompts, cap token spend, and monitor AI traffic. These components are part of KrakenD Enterprise; Community Edition proxies HTTP services but does not include them.
     features:
-    - name: AI Gateway
+    - name: AI Gateway integration
       namespaces:
         - ai/llm
       description: Ability to connect endpoints to AI providers and models
       ee: true
       url: /docs/enterprise/ai-gateway/
-    - name: AI Security
+    - name: AI security controls
       namespaces:
         - ai/llm
       description: From isolated authorization flows to data masking and exfiltration prevention
       ee: true
       url: /docs/enterprise/ai-gateway/security/
-    - name: AI Budget Control
+    - name: AI token budget control
       namespaces:
         - ai/llm
         - governance/quota
       description: Token budgets per user, plan, or tenant, enforced with quotas that count the tokens of every LLM response
       ee: true
       url: /docs/enterprise/ai-gateway/budget-control/
-    - name: AI Governance
+    - name: AI governance
       namespaces:
         - ai/llm
       description: Restrict prompts with JSON Schema validation, size limits, prompt templates, and rate limits alongside Prompt Guard
       ee: true
       url: /docs/enterprise/ai-gateway/prompt-guard/#complementary-prompt-controls
-    - name: Unified LLM interface and Prompt Templates
+    - name: Unified LLM Interface and prompt templates
       namespaces:
         - ai/llm
       description: One request and response format for every LLM vendor, with customizable prompt templates
       ee: true
       url: /docs/enterprise/ai-gateway/unified-llm-interface/
-    - name: AI Monitoring
+    - name: AI monitoring and token metrics
       namespaces:
         - ai/llm
         - telemetry/opentelemetry
       description: Input, output, and total token metrics per provider and model through OpenTelemetry
       ee: true
       url: /docs/enterprise/ai-gateway/usage-monitoring/
-    - name: LLM Routing, Multi-Routing, and aggregation
+    - name: LLM routing and multi-provider aggregation
       namespaces:
         - ai/llm
         - backend/conditional
       description: Distribute AI requests across one or multiple Large Language Model providers or instances
       ee: true
       url: /docs/enterprise/ai-gateway/llm-routing/
-    - name: AI Router
+    - name: AI Router with gates, classifiers, and failover
       namespaces:
         - ai/router
         - ai/classifiers
       description: Select the LLM provider on every request using header or CEL gates, the Not Diamond prompt classifier, and failover providers
       ee: true
       url: /docs/enterprise/ai-gateway/ai-router/
-    - name: LLM Provider Inventory
+    - name: Reusable LLM provider inventory
       namespaces:
         - ai/providers
       description: Declare every LLM provider once, with its model and credentials, and reference it by name from any backend
       ee: true
       url: /docs/enterprise/ai-gateway/provider-inventory/
-    - name: LLM Streaming
+    - name: LLM streaming
       namespaces:
         - ai/llm
       description: Stream LLM completions token by token from any vendor, optionally normalized to the OpenAI or Anthropic format
@@ -505,17 +524,17 @@ sections:
       description: Use Bedrock's API without writing custom integration code
       ee: true
       url: /docs/enterprise/ai-gateway/bedrock/
-    - name: Alibaba Cloud (Qwen) integration
+    - name: Alibaba Cloud Qwen integration
       namespaces:
         - ai/llm
       description: Use Alibaba Cloud's Qwen models without writing custom integration code
       ee: true
       url: /docs/enterprise/ai-gateway/alibaba/
-  - name: Services Connectivity
+  - name: Service Connectivity and MCP
     description: |
-      Integrations with non-REST services
+      Both editions cover service discovery, messaging, load balancing, protocol translation, and MCP Gateway proxying. Enterprise adds the MCP Server, gRPC, SOAP, advanced streaming, and WebSockets.
     features:
-    - name: MCP Gateway
+    - name: MCP Gateway proxying
       description: Expose an existing MCP server through KrakenD and add security, observability, and traffic management capabilities.
       ee: false
       url: /docs/enterprise/ai-gateway/mcp-gateway/
@@ -529,11 +548,11 @@ sections:
       description: Offer REST content while consuming other protocols from the services like AMQP, Kafka, NATS, gRPC to name a few
       ee: false
       url: /docs/enterprise/endpoints/#automatic-protocol-and-encoding-translation
-    - name: Streaming and Server Sent Events (SSE)
+    - name: Advanced HTTP streaming and Server-Sent Events
       description: Enable streaming responses for any kind of content or files.
       ee: true
       url: /docs/enterprise/endpoints/streaming/
-    - name: Streaming manipulation
+    - name: On-the-fly streaming manipulation
       namespaces:
         - modifier/jmespath
         - modifier/response-body
@@ -541,13 +560,13 @@ sections:
       description: Filter, transform, and meter each message of an SSE, NDJSON, or AWS event-stream response on the fly, while it flows to the client.
       ee: true
       url: /docs/enterprise/endpoints/streaming/#manipulating-streamed-responses
-    - name: gRPC Server
+    - name: gRPC server
       namespaces:
         - grpc
       description: Create a gRPC server even when you don't have any capable upstream gRPC backend, consuming regular HTTP content.
       ee: true
       url: /docs/enterprise/grpc/server/
-    - name: gRPC Client
+    - name: gRPC client
       namespaces:
         - grpc
         - backend/grpc
@@ -561,29 +580,29 @@ sections:
       description: Enable static web server capabilities to serve javascript applications, CSS, images, etc along with its API.
       ee: true
       url: /docs/enterprise/endpoints/serve-static-content/
-    - name: Service discovery
+    - name: DNS-based service discovery
       description: Connect to services using weighted DNS SRV records
       ee: false
       url: /docs/enterprise/backends/service-discovery/
-    - name: GraphQL
+    - name: GraphQL integration
       namespaces:
         - backend/graphql
       description: REST to GraphQL transformation and GraphQL gateway as a proxy
       ee: false
       url: /docs/enterprise/backends/graphql/
-    - name: Load Balancing
+    - name: Upstream load balancing
       description: Balancing egress traffic (to upstream)
       ee: false
       url: /docs/enterprise/throttling/load-balancing/
-    - name: Async Agents
+    - name: Asynchronous agents
       description: Implement event-driven architectures with Async agents, which react to new events in queues and push data to your backends or webhooks.
       ee: false
       url: /docs/enterprise/async/
-    - name: Kafka Async Agents
+    - name: Kafka asynchronous agents
       description: Implement event-driven architectures with Kafka async agents, which react to new events in queues and push data to your backends or webhooks.
       ee: true
       url: /docs/enterprise/async/kafka/
-    - name: Lambda functions
+    - name: AWS Lambda integration
       namespaces:
         - backend/lambda
       description: Invoke Amazon Lambda functions on a KrakenD endpoint call
@@ -595,65 +614,65 @@ sections:
       description: REST to SOAP and request forgery and manipulation to efortlessly modernize legacy services
       ee: true
       url: /docs/enterprise/backends/soap/
-    - name: WebSockets multiplexer
+    - name: WebSocket multiplexer
       namespaces:
         - websocket
       description: WebSocket Protocol (RFC-6455) to enable two-way multiplexed communication between multiple clients and a single backend host through the API gateway.
       ee: true
       url: /docs/enterprise/websockets/
-    - name: Direct WebSockets
+    - name: Direct WebSocket proxy
       namespaces:
         - websocket
       description: WebSocket proxy to connect clients to backend services directly, keeping a 1:1 relationship.
       ee: true
       url: /docs/enterprise/websockets/#direct-communication
-    - name: Intermediary web proxy
+    - name: Intermediary HTTP proxy
       namespaces:
         - backend/http/client
       description: Connections to services through an HTTP corporate proxy
       ee: true
       url: /docs/enterprise/backends/http-proxy/
-    - name: AMQP/RabbitMQ Consumer
+    - name: AMQP and RabbitMQ consumer
       namespaces:
         - backend/amqp/consumer
       description: Retrieve messages from a queue and deliver them to the user as a REST endpoint
       ee: false
       url: /docs/enterprise/backends/amqp-consumer/
-    - name: AMQP/RabbitMQ Producer
+    - name: AMQP and RabbitMQ producer
       namespaces:
         - backend/amqp/producer
       description: Publish a REST endpoint that sends messages to a queue automatically.
       ee: false
       url: /docs/enterprise/backends/amqp-producer/
-    - name: Azure Service Bus Topic and Subscription
+    - name: Azure Service Bus
       namespaces:
         - backend/pubsub/publisher
         - backend/pubsub/subscriber
       description: Enable message queuing and durable publish/subscribe messaging in Azure
       ee: false
       url: /docs/enterprise/backends/pubsub/#azure-service-bus-topic-and-subscription
-    - name: Google Cloud PubSub
+    - name: Google Cloud Pub/Sub
       namespaces:
         - backend/pubsub/publisher
         - backend/pubsub/subscriber
       description: Send and receive messages between independent applications using GCP PubSub
       ee: false
       url: /docs/enterprise/backends/pubsub/#gcp-pubsub
-    - name: NATS
+    - name: NATS integration
       namespaces:
         - backend/pubsub/publisher
         - backend/pubsub/subscriber
       description: Connect to the high performance open source messaging system NATS
       ee: false
       url: /docs/enterprise/backends/pubsub/#nats
-    - name: Apache Kafka
+    - name: Apache Kafka integration
       namespaces:
         - backend/pubsub/publisher
         - backend/pubsub/subscriber
       description: Enable the distributed streaming platform Apache Kafka
       ee: false
       url: /docs/enterprise/backends/pubsub/#kafka
-    - name: Advanced Apache Kafka
+    - name: Advanced Apache Kafka integration
       namespaces:
         - backend/pubsub/publisher/kafka
         - backend/pubsub/subscriber/kafka
@@ -676,9 +695,9 @@ sections:
       url: /docs/enterprise/backends/pubsub/#aws-sqs
   - name: Traffic Management
     description: |
-      KrakenD offers several ways to protect the usage of your infrastructure that might act at very different levels.
+      Both editions provide endpoint and backend rate limiting, circuit breakers, spike arrest, and timeouts. Enterprise adds service-level, tier-based, and Redis-backed rate limiting, plus IP filtering.
     features:
-    - name: Concurrent calls
+    - name: Concurrent backend calls
       description: Improve the response times and decrease error rates by requesting in parallel the same information multiple times. Backend pressure in exchange for better response times.
       ee: false
       url: /docs/enterprise/endpoints/concurrent-requests/
@@ -688,17 +707,17 @@ sections:
       description: The circuit breaker prevents sending more traffic to a failing backend until it recovers, alleviating its pressure under challenging conditions.
       ee: false
       url: /docs/enterprise/backends/circuit-breaker/
-    - name: Customizable HTTP Circuit breaker
+    - name: Customizable HTTP circuit breaker
       namespaces:
         - qos/circuit-breaker/http
       description: Allows to customize which HTTP status codes are valid responses, even if they are not 200 to avoid opening the circuit.
       ee: true
       url: /docs/enterprise/backends/http-circuit-breaker/
-    - name: Spike Arrest and Burst
+    - name: Spike arrest and burst control
       description: The Spike Arrest policy ensures a minimum time between different requests. KrakenD will enable Spike Arrest after exhausting the burst capacity of the rate-limiting features.
       ee: false
       url: /docs/enterprise/throttling/spike-arrest/
-    - name: Bot detector
+    - name: Bot detection
       namespaces:
         - security/bot-detector
       description: Discard traffic from bot patterns
@@ -708,56 +727,56 @@ sections:
       description: Define the default timeout but per-endpoint timeouts, idle connections, and other settings.
       ee: false
       url: /docs/enterprise/throttling/timeouts/
-    - name: Service rate limit
+    - name: Service-level rate limiting
       namespaces:
         - qos/ratelimit/service
       description: Stateless rate limit to control the throughput of users against the API.
       ee: true
       url: /docs/enterprise/service-settings/service-rate-limit/
-    - name: Tiered rate limit
+    - name: Tier-based rate limiting
       namespaces:
         - qos/ratelimit/tiered
       description: Rate limit based on tiers/plans, applying different limits depending on the subscription type of the user.
       ee: true
       url: /docs/enterprise/service-settings/tiered-rate-limit/
-    - name: Endpoint rate limit
+    - name: Endpoint-level rate limiting
       namespaces:
         - qos/ratelimit/router
       description: Stateless rate limit to control the throughput of users against specific endpoints.
       ee: false
       url: /docs/enterprise/endpoints/rate-limit/
-    - name: Stateful rate limit (Redis backed)
+    - name: Distributed Redis-backed rate limiting
       namespaces:
         - qos/ratelimit/service/redis
       description: A Redis database store to centralize all KrakenD node counters.
       ee: true
       url: /docs/enterprise/throttling/global-rate-limit/
-    - name: Proxy rate limit
+    - name: Backend and proxy rate limiting
       namespaces:
         - qos/ratelimit/proxy
       description: Restrict the connections KrakenD makes to your backends, independently of users' acrivity.
       ee: false
       url: /docs/enterprise/backends/rate-limit/
-    - name: IP Filtering
+    - name: IP filtering
       namespaces:
         - plugin/http-server
       description: Restrict the traffic to specific to all endpoints based on IP address and CIDR blocks.
       ee: true
       url: /docs/enterprise/throttling/ipfilter/
-    - name: Maxmind's GeoIP
+    - name: MaxMind GeoIP enrichment
       namespaces:
         - plugin/http-server
       description: Forward requests to your services with enrichment coming from Maxmind's GeoIP2 City database
       ee: true
       url: /docs/enterprise/endpoints/geoip/
-  - name: Observability
+  - name: Observability, Logging, and Monitoring
     description: |
-      Logging, tracing and metrics.
+      Both editions export metrics and traces through OpenTelemetry to the tools you already use. Enterprise adds advanced logging, custom access logs, and extra OpenTelemetry options.
     features:
-    - name: OpenTelemetry
+    - name: OpenTelemetry metrics and traces
       namespaces:
         - telemetry/opentelemetry
-      description: Push KrakenD metrics and traces to any thrid party supporting OpenTelemetry
+      description: Push KrakenD metrics and traces to any third party supporting OpenTelemetry
       ee: false
       url: /docs/telemetry/opentelemetry/
     - name: OpenTelemetry SaaS authentication
@@ -766,150 +785,132 @@ sections:
       description: Push KrakenD metrics and traces directly to SaaS providers without a local collector
       ee: true
       url: /docs/enterprise/telemetry/opentelemetry-security/
-    - name: Granular OpenTelemetry
+    - name: Granular OpenTelemetry configuration
       namespaces:
         - telemetry/opentelemetry
       description: Override OpenTelemetry behavior on specific endpoints and backends
       ee: false
       url: /docs/telemetry/opentelemetry-by-endpoint/
-    - name: Exporter Override for OpenTelemetry
+    - name: OpenTelemetry exporter overrides
       namespaces:
         - telemetry/opentelemetry
       description: Change OpenTelemetry exporters for specific endpoints
       ee: true
       url: /docs/enterprise/telemetry/opentelemetry-by-endpoint/
-    - name: Logging
+    - name: Gateway logging
       namespaces:
         - telemetry/logging
       description: Choose where and how to log the gateway activity
       ee: false
       url: /docs/logging/
-    - name: Advanced Logging
+    - name: Advanced logging
       namespaces:
         - telemetry/logging
       description: Set custom patterns for logging or add additional parametrizable logging at the backend level
       ee: true
       url: /docs/enterprise/logging/
-    - name: Graylog/GELF logging
+    - name: Graylog and GELF logging
       namespaces:
         - telemetry/gelf
       description: Send structured events in GELF format to your Graylog Cluster
       ee: false
       url: /docs/enterprise/logging/graylog-gelf/
-    - name: Custom access log
+    - name: Custom access logs
       namespaces:
         - telemetry/logging
       description: Define field by field how your access log should look like
       ee: true
       url: /docs/enterprise/logging/#customizing-the-access-log
-    - name: Jaeger tracing
+    - name: Jaeger integration through OpenTelemetry
       namespaces:
         - telemetry/opentelemetry
       description: Submit spans to a Jaeger Collector (HTTP) or Jaeger Agent (UDP) automatically.
       ee: false
       url: /docs/enterprise/telemetry/jaeger/
-    - name: AWS X-Ray metrics
+    - name: AWS X-Ray integration through OpenTelemetry
       namespaces:
         - telemetry/opentelemetry
       description: Push to AWS X-RAY end-to-end view of requests as they travel through your application, and the map of your application's underlying components.
       ee: false
       url: /docs/enterprise/telemetry/xray/
-    - name: Zipkin tracing
+    - name: Zipkin integration through OpenTelemetry
       namespaces:
         - telemetry/opentelemetry
       description: Export traces to Zipkin to troubleshoot latency problems in service architectures.
       ee: false
       url: /docs/enterprise/telemetry/zipkin/
-    - name: Elastic Logstash
+    - name: Elastic Logstash logging
       namespaces:
         - telemetry/logging
         - telemetry/logstash
       description: Application logs in JSON format
       ee: false
       url: /docs/enterprise/logging/logstash/
-    - name: ELK Stack dashboard
+    - name: ELK Stack integration
       namespaces:
         - telemetry/logging
         - telemetry/gelf
       description: Have KrakenD pushing logs to your Elastic server and visualize them through a Kibana dashboard.
       url: /docs/enterprise/logging/elk-integration/
-    - name: Prometheus
+    - name: Prometheus metrics
       namespaces:
         - telemetry/opentelemetry
       description: Expose data to Prometheus, and publish a /metrics endpoint in the selected port.
       ee: false
       url: /docs/enterprise/telemetry/prometheus/
-    - name: InfluxDB metrics
+    - name: InfluxDB integration through OpenTelemetry
       namespaces:
         - telemetry/opentelemetry
       description: Export metrics and events to InfluxDB
       ee: false
       url: /docs/enterprise/telemetry/influxdb/
-    - name: Grafana Dashboard
+    - name: Grafana dashboard integration
       namespaces:
         - telemetry/opentelemetry
       description: The preconfigured Grafana dashboard for KrakenD offers valuable information to understand the performance of your services and detect anomalies in the service.
       ee: false
       url: /docs/enterprise/telemetry/grafana/
-    - name: Datadog
+    - name: Datadog integration through OpenTelemetry
       namespaces:
         - telemetry/opentelemetry
       description: Push the gateway activity to Datadog, both stats and traces.
       ee: false
       url: /docs/enterprise/telemetry/datadog/
-    - name: Auth0/Okta
-      namespaces:
-        - auth/validator
-      description: End-users validation, machine-to-machine, ot gateway-to-machine communication using Auth0.
-      ee: false
-      url: /docs/enterprise/authorization/auth0/
-    - name: Keycloak
-      namespaces:
-        - auth/validator
-      description: The Keycloak integration allows one of the many possible OpenID Connect different security options available in KrakenD.
-      ee: false
-      url: /docs/enterprise/authorization/keycloak/
-    - name: Azure Active Directory
-      namespaces:
-        - auth/validator
-      description: You can use Azure Active Directory and protect endpoints with its JWT integration.
-      ee: false
-      url: /docs/enterprise/authorization/jwt-validation/
-    - name: NewRelic (through OpenTelemetry)
+    - name: New Relic integration through OpenTelemetry
       namespaces:
         - telemetry/opentelemetry
       description: OpenSource users can push metrics and traces to NewRelic through OpenTelemetry, although NewRelic has limitations on the recognized data types (e.g., histograms).
       ee: false
       url: /docs/telemetry/opentelemetry/
-    - name: NewRelic (native SDK)
+    - name: Native New Relic SDK integration
       namespaces:
         - auth/newrelic
       description: NewRelic integration with a custom implementation using the official NewRelic SDK. This is the easiest to setup (just declare an API key) and richest in data option for NewRelic users
       ee: true
       url: /docs/enterprise/telemetry/newrelic/
-    - name: Azure OpenTelemetry Collector
+    - name: Azure OpenTelemetry Collector integration
       namespaces:
         - telemetry/opentelemetry
       description: The gateway sends all the traces to a local OpenTelemetry Collector that pushes all the data to your Application Insights on Azure Monitor.
       ee: false
       url: /docs/enterprise/telemetry/azure/
-  - name: API Governance and API Monetization
+  - name: API Governance and Monetization
     description: |
-      Monetize API usage with a robust analytics and billing platform, and govern the usage of your APIs
+      Enterprise enforces persistent request and token quotas per user, client, or plan, and connects to Moesif for usage-based billing.
     features:
-    - name: API Monetization (Moesif integration)
+    - name: API monetization through Moesif integration
       namespaces:
         - telemetry/moesif
       description: Monitor API usage and bill customers for their usage by directly connecting Stripe or similar tools.
       ee: true
       url: /docs/enterprise/governance/moesif/
-    - name: API Governance
+    - name: API governance through Moesif integration
       namespaces:
         - telemetry/opentelemetry
       description: Set usage rules on your Moesif dashboard and let KrakenD react in real-time and cut users that are exceeding their quota.
       ee: true
       url: /docs/enterprise/governance/moesif/
-    - name: Token Quota Enforcement and Quota Management
+    - name: Persistent quota management and token quota enforcement
       namespaces:
         - redis
         - governance/quota
@@ -917,9 +918,9 @@ sections:
       description: Set limits on the number of requests or token usage for each user or client. Valid both for Monetization and LLM cost control.
       ee: true
       url: /docs/enterprise/governance/quota/
-  - name: Custom plugins and extensibility
+  - name: Custom Plugins and Extensibility
     description: |
-      Extend KrakenD with your own code at any stage of the pipeline, using Go plugins or Lua scripts.
+      Both editions support Lua scripting. Enterprise adds custom Go plugins at every stage of the request pipeline; since KrakenD 3.0, dynamic Go plugins are Enterprise only.
     features:
     - name: Custom Go plugins
       namespaces:
@@ -951,14 +952,14 @@ sections:
       description: Inject your code as a middleware in the proxy stack (endpoint or backend level) to run logic before and after the call, and even decide to skip it
       ee: true
       url: /docs/enterprise/extending/middleware-plugins/
-    - name: Redis injection in plugins
+    - name: Redis connection injection into plugins
       namespaces:
         - redis
         - plugin
       description: Reuse KrakenD's managed Redis connections and pools inside any plugin type to add a shared persistence layer without managing connections yourself
       ee: true
       url: /docs/enterprise/extending/injecting-redis-in-plugins/
-    - name: Quota processors injection in plugins
+    - name: Quota processor injection into plugins
       namespaces:
         - governance/processors
         - governance/quota
@@ -974,7 +975,7 @@ sections:
       description: Transform requests and responses with Lua scripts
       ee: false
       url: /docs/enterprise/endpoints/lua/
-    - name: Lua advanced helpers
+    - name: Advanced Lua helpers
       namespaces:
         - modifier/lua-proxy
         - modifier/lua-endpoint
