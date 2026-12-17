@@ -3125,6 +3125,14 @@ Defaults to `false`
 
 Schema: [https://www.krakend.io/schema/v3.0/backend/http\_client.json](https://www.krakend.io/schema/v3.0/backend/http_client.json "JSON schema definition")
 
+The `client_tls` of a backend replaces the [global client TLS settings](https://www.krakend.io/docs/enterprise/service-settings/tls/#client-tls-settings) as a whole. It does not inherit their `ca_certs`, `client_certs`, or any other field. Repeat in the backend every setting it still needs. A `backend/http/client` without `client_tls`, for instance with only `proxy_address`, keeps the global client TLS settings.
+
+Backends with client credentials use the global client TLS
+
+A backend with [`auth/client-credentials`](https://www.krakend.io/docs/enterprise/authorization/client-credentials/) ignores the `client_tls`, `no_redirect`, and `proxy_address` of `backend/http/client`. Both the token request and the backend request use the [global client TLS settings](https://www.krakend.io/docs/enterprise/service-settings/tls/#client-tls-settings). To send a client certificate to that backend, add it to the `client_certs` of the global `client_tls`. KrakenD then offers that certificate to any backend that asks for one.
+
+Backends with `auth/ntlm`, `auth/gcp`, or `backend/static-filesystem` ignore `backend/http/client` too.
+
 ### Example of Client TLS
 
 The following configuration defines a custom certificate for any backend in the system through the `ca_certs`, but the `/foo` endpoint uses a different certificate instead.
