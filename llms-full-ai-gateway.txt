@@ -1,19 +1,45 @@
 
-# [One Gateway for APIs and AI](https://www.krakend.io/ai-gateway/)
+# [AI Gateway for APIs, LLMs & MCP](https://www.krakend.io/ai-gateway/)
 KrakenD: AI Gateway
 
-# Self-Hosted AI Gateway: LLM Routing & AI Governance
+# Self-Hosted AI Gateway for APIs, LLMs & MCP
 
-A unified control layer for APIs and AI workloads.  
-Run AI on infrastructure you already trust. No new components required.
+KrakenD AI Gateway brings API management capabilities, LLM routing, AI security, token governance, and MCP integration into a single, self-hosted gateway.  
+Deploy AI workloads on your infrastructure, connect multiple model providers, and enforce access and usage policies without introducing a separate AI gateway product into your architecture.
 
-[Request a Demo](https://www.krakend.io/contact-sales/)    [Read the docs](https://www.krakend.io/docs/enterprise/ai-gateway/#content)
+[Request an AI Gateway Demo](https://www.krakend.io/contact-sales/)    [Read the docs](https://www.krakend.io/docs/enterprise/ai-gateway/#content)
+
+AI Gateway Fundamentals
+
+## What Is an AI Gateway?
+
+**An AI Gateway is an infrastructure layer that manages requests between applications, AI agents, and model providers.** It can route requests, enforce security and usage policies, protect provider credentials, and collect operational telemetry.
+
+An API Gateway manages access and traffic between API consumers and backend services. An AI Gateway extends these controls to AI-specific workloads, including prompts, model selection, token consumption, and provider integration.
+
+KrakenD combines these responsibilities in one gateway deployment instead of requiring a separate AI proxy alongside an existing API Gateway. It enforces traffic and policy; it does not replace your API catalog, developer portal, or model-provider consoles.
+
+### LLM Routing
+
+Select models or providers using endpoints, headers, validated identity claims, or gateway-controlled policies.
+
+### AI Governance
+
+Apply and monitor rules for model access, request volume, usage quotas, and permitted AI operations.
+
+### AI Security
+
+Authenticate callers, isolate provider credentials, and inspect supported prompt and response content.
+
+### Model Context Protocol (MCP)
+
+Connect AI agents to tools and services through a standardized protocol.
 
 Avoid Unnecessary Complexity
 
-## AI introduces new patterns. Not new infrastructure.
+## One Gateway for APIs and AI Workloads
 
-AI applications rely on APIs, but introduce new interaction patterns. Most vendors solve this by adding another gateway layer. KrakenD doesn't. It extends a production-proven gateway to handle APIs and AI workloads **from the same control plane.**
+AI introduces new traffic patterns, not necessarily a need for a second gateway. KrakenD uses the same Enterprise gateway binary for API Gateway and AI Gateway capabilities, and applications, APIs, LLM integrations, and MCP workloads can share its security, routing, and observability infrastructure.
 
 With Other AI Gateways
 
@@ -41,107 +67,314 @@ LLM Providers
 
  Unified control. No additional layers.
 
-AI control without adding new infrastructure.
+### Less Infrastructure Duplication
 
-## AI capabilities built into your existing gateway.
+Extend an existing KrakenD deployment instead of maintaining an additional dedicated AI gateway.
 
-KrakenD extends your existing API infrastructure to cover the full lifecycle of AI workloads. No new components, no extra network hops, no added latency. Built for platform teams that need to govern APIs and AI from a single control plane.
+### Consistent Access Controls
 
-### LLM Routing
+Reuse supported authentication, authorization, traffic management, and telemetry components across APIs and AI endpoints.
 
-Route any model. No code changes.
+### Deployment Control
 
-Route requests to any model, OpenAI, Anthropic, Gemini or open source, with fallback, retries and load balancing built in.
+Operate the gateway on-premises, in private clouds, or in environments with restricted connectivity. Private and air-gapped deployments remain subject to the connectivity requirements of the chosen AI providers.
 
-- **Provider-agnostic:** switch LLMs without changing code.
-- **Smart failover:** automatic fallback when limits are reached.
-- **Model A/B testing:** route by user tier, headers or JWT claims.
+AI control without adding new infrastructure
 
-### AI Security & Guardrails
+## AI Gateway Capabilities for Enterprise Workloads
 
-Block threats before they reach your LLMs.
+LLM routing, prompt security, token budgets, and MCP, built into the gateway your APIs already run on.
 
-Filter prompts and responses before they reach your users or your models. Enforce content policies without touching application code.
+LLM Routing
 
-- **Prompt Policy Enforcement:** detect injection and data leaks before they reach your LLM.
-- **Validation templates:** standardize prompt structures across teams.
-- **Conditional routing:** redirect or reject requests based on business logic.
+## Multi-Provider LLM Routing and Failover
 
-### Token Control
+Route AI requests across supported LLM providers through a single gateway-controlled integration layer. KrakenD supports integrations with OpenAI, Anthropic, Google Gemini, Mistral, AWS Bedrock, Alibaba Cloud, and other supported provider configurations.
 
-Control AI costs at infrastructure level.
+With the [Unified LLM Interface](https://www.krakend.io/docs/enterprise/ai-gateway/unified-llm-interface/), applications can use standardized request and response patterns instead of managing every provider's native API format.
 
-Track and limit token consumption per user, team or endpoint. Prevent runaway costs before they appear on your invoice.
+Provider interchangeability depends on API compatibility, model capabilities, and the configured request and response processing. Failover does not guarantee equivalent model behavior.
 
-- **Per-user budgets:** hard limits by role, team or endpoint.
-- **Cost analytics:** full visibility on token spend across models.
-- **Rate limiting per model:** protect quotas before they run out.
+[See LLM Routing Strategies](https://www.krakend.io/docs/enterprise/ai-gateway/llm-routing/)
 
-### Built-in MCP Server
+### Provider selection
 
-Turn your APIs into AI tools in seconds.
+Route requests according to configured endpoints, validated claims, or policy conditions.
 
-Expose your APIs as tools for AI agents in seconds, no code changes, no new infrastructure. Apply the same policies, quotas and security you already use in KrakenD.
+### AI Router
 
-- **Zero disruption:** keep your current infrastructure and workflows intact.
-- **Multi-API composition:** tools can aggregate data from multiple sources.
-- **Full governance:** rate limiting, auth and transformations on every agent action.
+Reusable provider definitions, ordered routing rules, gates, and optional classifiers.
 
-[Learn more about the MCP Server »](https://www.krakend.io/mcp-server/)
+### Failover
 
-Why KrakenD for AI workloads
+Approved alternative providers for supported provider or classifier failures.
 
-## New models, same proven control.
+### Model flexibility
 
-Most AI gateways are new products solving old problems. KrakenD extends infrastructure already proven in production, so teams can adopt AI without introducing untested components into their architecture. No additional network hops. No extra latency introduced by a separate AI gateway layer.
+Change providers without every client implementing separate vendor integrations.
 
-### Battle-tested Gateway
+AI Security
 
-Not a new gateway built for the AI hype. Built on infrastructure already trusted in production environments, so teams can adopt AI without introducing untested components into their architecture.
+## AI Security and Prompt Guardrails
 
-VS. Other Solutions Production-grade from day one, not SaaS tooling.
+Protect AI endpoints with gateway-level security controls before requests reach upstream model providers.
 
-### Full control, self-hosted
+KrakenD separates consumer authentication from provider credentials, allowing applications to authenticate through trusted identity systems without exposing upstream API keys. Prompt Guard can inspect incoming request bodies and reject content matching configured security rules.
 
-Your data, your infrastructure, your rules. Deploy on-premise, on any cloud, or in air-gapped environments. No vendor lock-in, no SaaS dependency.
+Prompt inspection is a defensive control, not a guarantee against every prompt injection or data exfiltration technique.
 
-VS. Other Solutions Your traffic stays in your infrastructure.
+[Review the Security Controls](https://www.krakend.io/docs/enterprise/ai-gateway/security/)
 
-### Unified policies
+### Authentication and authorization
 
-One set of rules for APIs and AI. Auth, rate limiting, observability and governance applied consistently across all traffic, with no duplication.
+Validate identities and apply access restrictions to AI endpoints.
 
-VS. Other Solutions One config, not two separate stacks to maintain.
+### Prompt Guard
 
-### Running since 2016
+Detect prompt injection, jailbreak attempts, or sensitive-content exposure.
 
-KrakenD has been processing mission-critical API traffic in production environments for nearly a decade. Not a new product built for the AI hype.
+### Request validation
 
-VS. Other Solutions Most AI gateways were launched in 2023 or later.
+Enforce supported schema, size, and policy requirements.
 
-### Fortune 500 trusted
+### Credential isolation
 
-Used by global enterprises, financial institutions, and high-regulation industries where failure is not an option.
+Keep provider credentials separate from application-facing credentials.
 
-VS. Other Solutions Unproven products don't get deployed in mission-critical environments.
+Cost Control
 
-### SOC 2 Type II certified
+## Token Budgets, Quotas, and AI Cost Control
 
-Security, availability, and confidentiality independently audited and certified. The same standards your APIs already run on, now extended for AI workloads.
+Control AI consumption with enforceable usage policies instead of relying exclusively on model-provider dashboards.
 
-VS. Other Solutions Not all AI gateways have passed independent security audits.
+KrakenD Enterprise provides persistent quota mechanisms that can restrict usage by client, user, plan, or other configured identifiers. With the right AI integration and response data, these controls support token-weighted usage limits and differentiated subscription policies.
+
+[See Token Cost Control](https://www.krakend.io/docs/enterprise/ai-gateway/budget-control/)
+
+### Usage quotas
+
+Apply limits to configured users, clients, or subscription tiers.
+
+### Token-aware controls
+
+Account for token consumption when usage data is available to the quota component.
+
+### Persistent enforcement
+
+Redis-backed quota processors keep counters across instances and restarts.
+
+### Operational visibility
+
+Monitor gateway traffic and AI usage through OpenTelemetry.
+
+MCP Server
+
+## MCP Server: Connect AI Agents to Existing APIs
+
+Model Context Protocol (MCP) standardizes how AI applications and agents interact with tools and external services. KrakenD Enterprise AI Gateway includes an MCP Server that exposes existing backend functionality as tools for compatible AI agents, for example approved customer-record lookups or internal inventory operations, without those backends implementing MCP themselves.
+
+KrakenD also supports an [MCP Gateway](https://www.krakend.io/docs/ai-gateway/mcp-gateway/) pattern for forwarding requests to existing third-party MCP servers. MCP Server is an Enterprise capability; basic MCP Gateway proxying is also available in the Community Edition.
+
+[Learn More About the MCP Server](https://www.krakend.io/mcp-server/)
+
+### Expose existing services
+
+Make configured API operations available to compatible MCP clients.
+
+### Reuse gateway controls
+
+Authorization, rate limiting, transformation, and observability.
+
+### Govern agent actions
+
+Restrict accessible operations and monitor what passes through the gateway.
 
 The Use Case Behind the Features
 
-## AI Governance Is Not a Feature. It Is a Use Case.
+## AI Governance: Enforce Policies at the Gateway
 
-Token budgets, prompt inspection, cost attribution, audit trails: these are not isolated features. They are the components of AI governance, the enforcement layer that makes your AI policy real at the infrastructure level.
+AI governance is the application of organizational rules to AI access, execution, usage, and monitoring. At the gateway level, it applies to the requests and responses that pass through it. For a typical Enterprise AI request, the control flow can include:
 
-If your team is dealing with shadow AI, unattributed LLM spend, or an audit that requires a vendor-independent log of every model call, the problem is not a missing feature. It is a missing enforcement layer.
+1
 
-For teams building AI agents, the same gateway's MCP Server exposes your existing APIs as tools without new infrastructure. [See the MCP Server »](https://www.krakend.io/mcp-server/)
+### Authenticate
+
+Validate the application or user identity with the JWT, OIDC, or API key setup you already run.
+
+[JWT validation »](https://www.krakend.io/docs/enterprise/authorization/jwt-validation/)
+
+2
+
+### Authorize
+
+Decide which AI endpoints, models, or MCP tools each caller may use, based on validated claims.
+
+[MCP tool access »](https://www.krakend.io/docs/enterprise/ai-gateway/mcp-server/)
+
+3
+
+### Inspect
+
+Validate the request and run Prompt Guard before the prompt leaves your network.
+
+[Prompt Guard »](https://www.krakend.io/docs/enterprise/ai-gateway/prompt-guard/)
+
+4
+
+### Route
+
+Send the request to an approved provider, with failover when the selected one does not answer.
+
+[AI Router »](https://www.krakend.io/docs/enterprise/ai-gateway/ai-router/)
+
+5
+
+### Enforce Usage Controls
+
+Apply rate limits and Redis-backed quotas per user, team, or plan.
+
+[Quotas »](https://www.krakend.io/docs/enterprise/governance/quota/)
+
+6
+
+### Observe
+
+Export metrics, traces, and token usage through OpenTelemetry to your own stack.
+
+[Usage monitoring »](https://www.krakend.io/docs/enterprise/ai-gateway/usage-monitoring/)
+
+KrakenD governs the traffic that flows through the gateway: requests an application sends straight to its model provider stay outside it.
 
 [See How Teams Implement AI Governance](https://www.krakend.io/solutions/ai-governance/)
+
+Declarative Configuration
+
+## See KrakenD AI Gateway in Configuration
+
+Two providers declared once, a primary model selected through AI Router, a failover provider, and the default Prompt Guard protections on an endpoint.
+
+```json
+{
+  "$schema": "https://www.krakend.io/schema/krakend.json",
+  "version": 4,
+  "extra_config": {
+    "ai/providers": {
+      "providers": [
+        {
+          "name": "primary",
+          "provider": "openai",
+          "model": "gpt-4o-mini",
+          "credentials": "REPLACE_OPENAI_KEY"
+        },
+        {
+          "name": "backup",
+          "provider": "anthropic",
+          "model": "claude-haiku-4-5",
+          "credentials": "REPLACE_ANTHROPIC_KEY"
+        }
+      ]
+    }
+  },
+  "endpoints": [
+    {
+      "endpoint": "/ai/chat",
+      "method": "POST",
+      "extra_config": {
+        "ai/prompt-guard": {}
+      },
+      "backend": [
+        {
+          "extra_config": {
+            "ai/router": {
+              "failover": "backup",
+              "routes": [
+                { "provider": "primary" }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
+```
+
+**What this configuration demonstrates:** KrakenD resolves providers from a reusable inventory, applies prompt inspection, and uses an alternative provider when the selected route fails. It does not configure consumer authentication or usage quotas: add those before exposing the endpoint in production. See the [AI Router reference](https://www.krakend.io/docs/enterprise/ai-gateway/ai-router/) and the [Prompt Guard configuration](https://www.krakend.io/docs/enterprise/ai-gateway/prompt-guard/).
+
+[Read the AI Gateway Documentation](https://www.krakend.io/docs/enterprise/ai-gateway/)
+
+Why KrakenD for AI Workloads
+
+## Why Choose a Self-Hosted Enterprise AI Gateway?
+
+KrakenD provides a self-hosted AI Gateway for organizations that need control over deployment, traffic policies, and provider integrations. Platform teams extend their KrakenD deployment with AI-specific controls instead of evaluating AI connectivity apart from their API infrastructure.
+
+### Your Infrastructure, Your Data Path
+
+Run the gateway on-premises, in a private cloud, or on Kubernetes. Prompts and responses only travel to the providers you configure, never through a vendor-hosted proxy.
+
+### No Lock-In to One Model Vendor
+
+Declare providers once and route between them. Switching or adding a model is a configuration change, not an application rewrite.
+
+### The Security Stack You Already Trust
+
+The same authentication, authorization, and validation that protect your APIs now protect AI endpoints, plus prompt controls on top.
+
+### Spend You Can Cap
+
+Rate limits and persistent quotas stop a runaway agent or a misconfigured client before the provider invoice does.
+
+### Agents on Governed APIs
+
+Expose existing operations to AI agents through the MCP Server, with the same policies your API consumers already follow.
+
+### Telemetry in Your Own Stack
+
+OpenTelemetry metrics and traces, token usage included, go to the observability tools your team already runs.
+
+Editions
+
+## Community Edition vs. Enterprise AI Gateway
+
+KrakenD offers both an open source API Gateway and a commercially licensed Enterprise platform.
+
+Free and open source
+
+### KrakenD Community Edition
+
+The free, open source API Gateway. It supports core API gateway functionality, conventional API proxying, and basic MCP Gateway proxying.
+
+[Explore KrakenD Community Edition »](https://www.krakend.io/open-source/)
+
+Commercially licensed
+
+### KrakenD Enterprise AI Gateway
+
+The AI capabilities on this page: AI provider integrations, AI Router, Prompt Guard, AI governance, and MCP Server, subject to the license entitlements. The AI Gateway is not an independently licensed open source product.
+
+Existing Enterprise customers should check their license entitlements before enabling AI workloads: API Gateway and AI Gateway use the same Enterprise binary, but may have different licensed access.
+
+Independently Verified
+
+## Enterprise Security and Independent Trust Signals
+
+KrakenD completed a SOC 2 Type II audit of its organizational controls, announced in June 2025, and shares its security and compliance information through the Trust Center. Teams running security due diligence can review the report period, scope, and trust services criteria there.
+
+Read the [SOC 2 Type II announcement](https://www.krakend.io/blog/soc2-certification-announcement/) and request the evidence through the [KrakenD Trust Center](https://trust.krakend.io/).
+
+## Independent Customer Feedback
+
+KrakenD is also reviewed by customers on G2, an independent software review platform, where teams can compare support quality, ease of implementation, and platform suitability with their own requirements. [Read KrakenD reviews on G2 »](https://www.g2.com/products/krakend-api-gateway/reviews)
+
+98% Quality of Support, Mid-Market, the highest of any vendor in the category
+
+100% of reviewers rate  
+KrakenD 4 or 5 stars
+
+High Performer in every G2 quadrant measured, Mid-Market Europe and Overall
+
+Source: G2 Fall 2026 API Management reports, Mid-Market segment. Data collected through July 28, 2026.
 
 “
 
@@ -153,19 +386,31 @@ I don't need to think about KrakenD, it just works.
 
 [Rated 4.7/5 on G2 · 69 reviews](https://www.g2.com/products/krakend-api-gateway/reviews)
 
-Independently Verified
+AI Gateway FAQ
 
-## Verified by G2, Not by Us
+## AI Gateway Frequently Asked Questions
 
-G2 Fall 2026 API Management, Mid-Market segment: KrakenD Quality of Support scores 98%, the highest of any vendor in the table. 100% of implementations are done in-house with no external consultants, and customers recover their investment in 3 months.
+1\. Is KrakenD AI Gateway open source?
 
-Source: G2 Fall 2026 API Management reports. Data collected through July 28, 2026.
+KrakenD Community Edition is open source, but the specialized AI Gateway capabilities described on this page belong to KrakenD Enterprise and require the appropriate license entitlements. Basic API proxying and MCP Gateway proxying are available in Community Edition.
 
-## See how to run APIs and AI workloads on one gateway
+2\. Can KrakenD AI Gateway run on-premises?
 
-Walk through real-world scenarios: LLM routing across multiple providers, token budget enforcement per team, prompt security policies, and AI agent governance, all from a single config file on infrastructure you already trust.
+Yes. KrakenD is self-hosted and can run on supported on-premises, cloud, or private infrastructure. Access to external model providers depends on network connectivity. Air-gapped deployments require compatible locally accessible services and configuration.
 
-[Request a Demo](https://www.krakend.io/contact-sales/)    [Read the docs](https://www.krakend.io/docs/enterprise/ai-gateway/#content)
+3\. How does KrakenD control LLM costs?
+
+KrakenD supports rate limiting and persistent quotas for controlling consumption. Token-aware enforcement requires the appropriate usage data, quota configuration, and persistence components. Actual savings depend on provider pricing, selected models, workloads, and routing policies.
+
+4\. What is the difference between MCP Server and MCP Gateway?
+
+MCP Server exposes configured backend operations as tools for compatible AI agents. MCP Gateway proxies communication to an existing MCP server. KrakenD MCP Server is an Enterprise capability, while basic MCP Gateway proxying is available in Community and Enterprise.
+
+## Run APIs and AI Workloads Through One Gateway
+
+Bring LLM routing, security policies, token governance, and MCP tools into your existing API infrastructure with KrakenD Enterprise AI Gateway.
+
+[Request an AI Gateway Demo](https://www.krakend.io/contact-sales/)    [Read the docs](https://www.krakend.io/docs/enterprise/ai-gateway/#content)
 
 
 
