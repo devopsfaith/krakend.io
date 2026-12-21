@@ -367,14 +367,14 @@ Read the [SOC 2 Type II announcement](https://www.krakend.io/blog/soc2-certifica
 
 KrakenD is also reviewed by customers on G2, an independent software review platform, where teams can compare support quality, ease of implementation, and platform suitability with their own requirements. [Read KrakenD reviews on G2 »](https://www.g2.com/products/krakend-api-gateway/reviews)
 
-98% Quality of Support, Mid-Market, the highest of any vendor in the category
+97% Quality of Support, Mid-Market (category average: 90%)
 
 100% of reviewers rate  
 KrakenD 4 or 5 stars
 
-High Performer in every G2 quadrant measured, Mid-Market Europe and Overall
+High Performer in the Overall, Mid-Market and Mid-Market Europe grids
 
-Source: G2 Fall 2026 API Management reports, Mid-Market segment. Data collected through July 28, 2026.
+Source: G2 Winter 2027 API Management reports, Mid-Market segment. Data collected through November 3, 2026.
 
 “
 
