@@ -1,170 +1,553 @@
 
-# [Open Source API Gateway, Self-Hosted](https://www.krakend.io/open-source/)
-Ultra-high Performance
+# [Free Open Source API Gateway: Community Edition](https://www.krakend.io/open-source/)
+Community Edition
 
-# Open Source API Gateway
+# KrakenD Community Edition: Free Open Source API Gateway
 
-KrakenD is a free, open source API gateway built for performance. Fully self-hosted and stateless, this open source API gateway helps you adopt microservices and secure communications, scaling out without a single point of failure or any database.
+[KrakenD](https://www.krakend.io/docs/overview/) Community Edition is a free, self-hosted [API gateway](https://www.krakend.io/) that connects applications to backend services, aggregates API responses, and controls incoming traffic.
 
-[Get KrakenD](https://www.krakend.io/download/ "Download KrakenD API Gateway") [Get Support](https://www.krakend.io/support/)
+[Get KrakenD](https://www.krakend.io/download/)    [Get Support](https://www.krakend.io/support/)
 
-Unified microservices consumption
+Trusted by industry leaders
 
-## A single API that exposes many
+Top industry giants and governments rely on KrakenD. Join them and experience unparalleled performance and reliability. Trusted by Innovators, Industry Leaders and Governments Around the World.
 
-Implement the Backend for Frontend and Micro-frontends patterns to eliminate the necessity of dealing with multiple REST services, isolating clients from the micro-service implementation details.
+Community Edition
 
-Unprecedented throughput
+## Why Choose KrakenD as Your Open Source API Gateway?
 
-## Unmatched throughput, even with transformations
+KrakenD gives developers and platform teams the tools to build, secure, and operate APIs while keeping infrastructure and configuration under their control.
 
-KrakenD prioritizes performance, leveraging Go language concurrency for high-speed operation. It efficiently handles massive traffic with minimal memory usage.
+Deploy on your own infrastructure, manage configurations through Git, and scale horizontally without maintaining a central gateway database.
 
-Stateless. No databases.
+### Free for Production Use
 
-## Scale out without single points of failure
+Use KrakenD Community Edition for development, testing, and production without per-request fees or gateway licensing costs.
 
-KrakenD offers unique linear scalability with its stateless design. No need for node coordination or centralization. Each node in a KrakenD cluster operates independently, ensuring continuous operation.
+### Self-Hosted Deployment
 
-Simplifying API Integration and Data Merging
+Run your [API gateway](https://www.krakend.io/) on Kubernetes, virtual machines, containers, or on-premises infrastructure.
 
-## Combine multiple APIs into single endpoints
+### No Gateway Database Required
 
-Using Backend for Frontend (BFF) simplifies microservices consumption by consolidating multiple API responses into a single, optimized call tailored to the frontend's needs. This reduces latency and complexity for frontend applications, plus the gateway transparently takes care of protocol transformation across different formats (e.g., REST, GraphQL, XML...) without requiring backend modifications.
+Define endpoints and policies in configuration files. Start independent gateway instances without provisioning a central configuration database.
 
-Pioneering Open Governance in API Management
+### Built for Horizontal Scaling
 
-## KrakenD Joins Linux Foundation
+Run multiple gateway instances behind a load balancer and adjust capacity as traffic changes.
 
-KrakenD core framework, the Lura Project, has been generously donated to the Linux Foundation. This strategic move makes KrakenD the first enterprise-grade API Gateway to embrace open governance, ensuring a collaborative and transparent evolution.
+### GitOps-Friendly Configuration
 
-### Reduce Infrastructure and Costs
+Store gateway configurations in version control, review changes through pull requests, and automate deployments with CI/CD pipelines.
 
-KrakenD operates on minimal resources without needing a database. With only 100MB RAM on high-traffic machines, it's cost-effective. Plus, all API Gateway features are open source, saving on expenses.
+### Open Source Transparency
 
-### Optimal Client Delivery
+Inspect the source code, build your own binaries, contribute improvements, and understand how your gateway processes requests.
 
-With KrakenD, user wait times on mobile devices can be cut down. Mobile devices and web clients no longer need to handle connections, data merging, and field selection. KrakenD can prepare the data the clients need ready to use.
+Stateless Architecture
 
-### Effortless Field Exposure and Transformation
+## Run Your API Gateway Without a Database
 
-Use KrakenD to front your services, creating tailored endpoints with precise field control. Strip unnecessary or sensitive data, send what the client needs, and improve the user experience and conversion rates.
+KrakenD Community Edition runs without a central database for gateway configuration and core request processing.
 
-### Secure by Default
+Each instance loads its configuration locally and processes requests independently. You can deploy additional instances using the same configuration file without coordinating gateway sessions or synchronizing a shared configuration database.
 
-KrakenD adopts zero-trust by default and allows you to add all kinds of HTTP security features. Enable CORS, OAuth, SSL, multiple certificates, and guard against threats like clickjacking, XSS, MIME-sniffing, HSTS, and more.
+Applications and backend services can continue using their own databases. External integrations, such as identity providers and telemetry collectors, connect to KrakenD when configured.
 
-### On-prem, Hybrid, or Cloud Native
+[Explore the Benefits of a Stateless API Gateway](https://www.krakend.io/blog/benefits-of-stateless-api-gateway/)
 
-KrakenD operates in any cloud or data center. Whether you run KrakenD on a Kubernetes cluster or as a Linux package on bare metal, KrakenD is agnostic of your chosen platform.
+### Binary or container
 
-### Highly Extensible
+Deploy a standalone binary or container.
 
-Extend functionality and business logic with Go plugins, Lua scripts, or using advanced DSL options. KrakenD offers numerous functionalities and allows for custom plugin integration.
+### Configuration files
 
-## Over a Hundred Features Following the Unix Philosophy
+Keep endpoint definitions in configuration files.
 
-KrakenD is lightweight and yet is more powerful than any other traditional API gateway. Following the Unix philosophy of minimalist and modular software development, the gateway offers [hundred of features](https://www.krakend.io/features/) that you can combine together to achieve incredible things. Our users never cease to discover what they can accomplish!
+### Horizontal scaling
 
-### GraphQL
+Scale independent gateway instances horizontally.
 
-Define GraphQL queries in the configuration and expose them to your clients as regular REST endpoints or enable secured direct consumption of GraphQL through the gateway.
+### Version control
 
-### Circuit breaker
+Roll back changes through version-controlled configurations.
 
-Enhance system resilience by preventing cascading failures during service outage, allowing the rest of the system to continue operating smoothly, preventing resource exhaustion, and improving stability and recovery.
+Included Capabilities
 
-### GitOps operated
+## Open Source API Gateway Features
 
-Everything is controlled from a single file or multiple templates and files. Keep auditable changes in your version control system and push changes using your regular CI/CD pipeline.
+From combining microservice responses to protecting backend capacity, KrakenD Community Edition includes over a hundred features that you combine to manage production API traffic, following the Unix philosophy of small, composable pieces.
 
-### Automatic encodings
+Aggregation
 
-Regardless of the protocols or encoding and formats of your services, KrakenD encodes and decodes automatically all data for you
+## API Aggregation and Backend for Frontend
 
-### Async agents
+Combine multiple backend responses into a single API call. Give mobile, web, and desktop applications the data they need without requiring each client to coordinate multiple services.
 
-The gateway can trigger webhooks by itself by listening to queues and acts as a consumer or a producer on its own without requiring an end-user request. When KrakenD detects that a new message has entered a queue, it can trigger calls to your services.
+For example, an ecommerce application can retrieve product information and inventory availability through one endpoint. Mobile and web clients wait less and receive only the fields they need, which improves user experience and conversion rates.
 
-### High-load and burst
-
-KrakenD is designed to handle high-load and burst traffic with ease. Its stateless architecture and ability to process thousands of requests per second ensure that even during traffic spikes, your API infrastructure remains responsive and stable.
-
-### Load balancing
-
-Distributing incoming traffic across backend services, configured statically or with service discovery, maximizes resource utilization and enhances system performance and availability.
-
-### API composition
-
-Aggregate data from multiple backend services into a single, unified response. Allow frontends to receive all necessary information in one request.
-
-### Add your plugins
-
-Manipulate incoming requests and outgoing responses at various stages with your own Go code. These plugins allow for advanced data transformation, validation, and filtering based on specific needs, ensuring that your API gateway handles traffic exactly as required.
-
-### Service discovery
-
-Service Discovery system based on DNS SRV records. Integrations like Etc available by default.
+[Explore API Composition and Aggregation](https://www.krakend.io/docs/endpoints/response-manipulation/)
 
 ### Concurrent calls
 
-A feature that allows you to multiply by N a unique request to your backends, taking the fastest successful response and quickly canceling the rest. Adding a little bit more pressure to the backends can increase several orders of magnitude the user experience of end users who receive faster and non-errored responses.
+Call multiple backend services concurrently.
 
-### Platform agnostic
+### Aggregation
 
-KrakenD runs natively on Linux and Mac OS. A Docker image and Virtual machines in AWS and Azure are offered to extend even more its deployment possibilities.
+Aggregate responses into a single JSON object.
 
-### Advanced Telemetry
+### Grouping and filtering
 
-OpenTelemetry and other exporters are designed to allow you to push logs and telemetry data to your preferred systems and providers and follow the gateway's activity using the same tools you use today.
+Group and filter backend data.
 
-### Security
+### Client-specific endpoints
 
-Fortified with CORS, TLS encryption, and HTTP security measures, KrakenD ensures your APIs are protected at every layer.
+Create client-specific API endpoints.
 
-### Unlimited endpoints and backends
+Routing and Transformation
 
-KrakenD does not limit the number of parallel queries you can make to different services per call or the number of endpoints you can expose. Your hardware sets the limits.
+## API Routing and Data Transformation
+
+Give applications a consistent API interface while backend services evolve independently.
+
+Configure how requests reach upstream services and shape the data returned to API consumers.
+
+[Explore Data Transformation Capabilities](https://www.krakend.io/docs/backends/data-manipulation/)
+
+### Endpoint mapping
+
+Map public endpoints to backend services.
+
+### Field filtering
+
+Rename and filter response fields.
+
+### Request validation
+
+Validate incoming JSON requests.
+
+### Sequential calls
+
+Combine sequential backend operations.
+
+Security
+
+## API Authentication and Security
+
+Control who can access your APIs and which request information reaches your backend services.
+
+KrakenD adopts zero-trust by default: it restricts the forwarding of unrecognized headers and query parameters by default. Configure additional authentication, transport security, and validation rules for your endpoints.
+
+[Explore API Gateway Security Controls](https://www.krakend.io/docs/security/)
+
+### JWT validation
+
+Validate JSON Web Tokens (JWTs).
+
+### TLS and mTLS
+
+Configure TLS and mutual TLS authentication.
+
+### Header forwarding
+
+Control header and query parameter forwarding.
+
+### CORS and security headers
+
+Apply CORS and HTTP security headers.
+
+Traffic Management
+
+## Rate Limiting and Traffic Management
+
+Protect backend capacity and manage traffic spikes with configurable controls for incoming requests and upstream connections.
+
+Set request limits for exposed endpoints, distribute traffic across backend instances, and control how long the gateway waits for upstream responses.
+
+[Explore Traffic Management Capabilities](https://www.krakend.io/docs/throttling/)
+
+### Rate limits
+
+Apply endpoint and backend rate limits.
+
+### Circuit breakers
+
+Configure circuit breakers.
+
+### Load balancing
+
+Distribute traffic across available [backends](https://www.krakend.io/docs/backends/).
+
+### Timeouts
+
+Set [timeouts](https://www.krakend.io/docs/throttling/timeouts/) for different API operations.
+
+Connectivity
+
+## Connect APIs, Microservices, and Messaging Systems
+
+Bring different backend technologies together through a consistent API layer.
+
+Connect HTTP services, GraphQL backends, cloud functions, and supported messaging platforms through KrakenD Community Edition.
+
+### REST and GraphQL
+
+Integrate REST and GraphQL services.
+
+### AWS Lambda
+
+Connect to AWS Lambda functions.
+
+### Messaging
+
+Work with Kafka, RabbitMQ, and NATS.
+
+### Service discovery
+
+Discover backend services through DNS SRV records.
+
+Observability
+
+## OpenTelemetry Metrics and Distributed Tracing
+
+Monitor API performance through your existing observability stack.
+
+Follow requests through the gateway and identify which backend services contribute to latency or errors.
+
+[Explore OpenTelemetry Integration](https://www.krakend.io/docs/telemetry/opentelemetry/)
+
+### Request metrics
+
+Track request volume and response times.
+
+### Backend health
+
+Monitor backend errors and availability.
+
+### Distributed traces
+
+Export distributed traces through OpenTelemetry.
+
+### Dashboards
+
+Visualize metrics with Prometheus and Grafana.
+
+GitOps
+
+## Declarative Configuration and GitOps
+
+Manage your [API gateway configuration](https://www.krakend.io/blog/benefits-of-stateless-api-gateway/) alongside your application infrastructure.
+
+Define endpoints, backend connections, and traffic policies in configuration files that your team can review, validate, and deploy through automated pipelines.
+
+[Explore KrakenD Configuration](https://www.krakend.io/docs/configuration/)
+
+### Versioned in Git
+
+Version gateway configurations in Git.
+
+### Templates
+
+Reuse configuration templates across environments.
+
+### Validation
+
+Validate configuration before deployment.
+
+### CI/CD
+
+Automate releases through CI/CD workflows.
 
 ### HTTP Caching
 
-Improve performance by storing frequently accessed data and serving it directly from the cache, reducing the need for repeated slow calls to backend services. This decreases response times and alleviates the load on your servers, allowing them to handle higher traffic volumes more efficiently.
+Cache backend responses at the gateway to reduce latency and backend load for repeated requests.
 
-Open Source vs. Enterprise
+[Explore HTTP caching »](https://www.krakend.io/docs/backends/caching/)
 
-## Why Choose an Open Source API Gateway?
+### Lua Scripting
 
-KrakenD is a free, open source API gateway built for teams that need production-grade performance without giving up infrastructure control. It is self-hosted, stateless, and runs on your own infrastructure with no database, no vendor dependencies, and no per-request fees. The full core feature set ships in the Community Edition under Apache 2.0.
+Add custom logic to requests and responses with Lua scripts, the extensibility option of the Community Edition.
 
-Open Source API Gateway FAQ
+[Explore Lua scripting »](https://www.krakend.io/docs/endpoints/lua/)
 
-## Frequently Asked Questions
+### Async Agents
 
-1\. Is KrakenD a free, open source API gateway?
+Consume messages from queues and event streams and push them to your backends without an HTTP client.
 
-Yes. KrakenD Community Edition is a free, open source API gateway released under the Apache 2.0 license. You can download it, run it, and modify it without any license cost.
+[Explore async agents »](https://www.krakend.io/docs/async/)
 
-2\. What is the difference between the open source (Community) and Enterprise editions?
+### Unlimited Endpoints and Backends
 
-The Community Edition covers the full API gateway core: routing, rate limiting, transformation, and aggregation. Enterprise adds the features that production teams at scale typically need: audit logging, SSO/SAML, immediate security fixes, and direct support with an SLA from the same engineers who build KrakenD.
+KrakenD doesn't limit the number of endpoints you expose or the backends you call per request. Your hardware sets the limits.
 
-3\. Can I self-host the open source API gateway for microservices?
+[Explore endpoints »](https://www.krakend.io/docs/endpoints/)
 
-Yes. KrakenD is fully self-hosted and stateless, so you deploy it on your own infrastructure, on-premises, hybrid, or any cloud. Its stateless design makes it ideal for scaling microservices without node coordination or a database.
+### Concurrent Calls
 
-4\. How does KrakenD compare to other open source API gateways?
+Send the same request to a backend several times, take the fastest successful response, and cancel the rest. End users get faster responses with fewer errors.
 
-KrakenD is stateless and needs no database, which removes a common single point of failure and lets it scale linearly. It is GitOps-ready, declarative, and lightweight, running on minimal resources while handling high throughput, all without vendor lock-in.
+[Explore concurrent calls »](https://www.krakend.io/docs/endpoints/concurrent-requests/)
 
-5\. Where can I download KrakenD?
+### Automatic Encodings
 
-You can download the open source API gateway from the [download page](https://www.krakend.io/download/), where binaries, Docker images, and cloud images are available for all major platforms.
+Consume backends in JSON, XML, RSS, or other formats and return one consistent response, without modifying your backends.
 
-## Start using KrakenD today
+[Explore supported encodings »](https://www.krakend.io/docs/backends/supported-encodings/)
 
-Free to use. No limitations.
+Performance and Scalability
 
-[Get KrakenD](https://www.krakend.io/download/ "Download KrakenD API Gateway")
+## Built for High-Throughput API Workloads
+
+KrakenD uses Go's concurrency model and a [stateless architecture](https://www.krakend.io/blog/benefits-of-stateless-api-gateway/) to process API traffic across independent gateway instances.
+
+When an endpoint needs data from multiple services, KrakenD can send backend requests concurrently and combine their responses before returning the result to the client. It runs on minimal resources, with only 100MB of RAM on high-traffic machines, and no database to operate: linear scalability at the lowest operational cost.
+
+Review KrakenD's published benchmarks to compare throughput, latency, resource consumption, and testing environments with your own workload requirements.
+
+[Explore API Gateway Benchmarks](https://www.krakend.io/docs/benchmarks/)
+
+### Concurrency
+
+Process concurrent API requests.
+
+### Parallel backend calls
+
+Execute independent backend calls in parallel.
+
+### Fewer round trips
+
+Reduce client-side network round trips through aggregation.
+
+### More instances
+
+Increase capacity by deploying additional instances.
+
+Open Source Ecosystem
+
+## Open Source Software You Can Inspect, Modify, and Contribute To
+
+KrakenD Community Edition is distributed under the Apache License 2.0. You can use it commercially, inspect its implementation, modify the source code, and distribute your own builds under the terms of the license.
+
+Your team decides where to deploy the gateway, how to configure it, and how to integrate it into your infrastructure.
+
+Pioneering Open Governance in API Management
+
+## Built on the Lura Project
+
+KrakenD Community Edition is built on Lura, the open source framework that powers KrakenD's [gateway architecture](https://www.krakend.io/blog/importance-of-api-gateway-modern-services-architecture/). The [KrakenD team](https://www.krakend.io/team/) donated the framework to the Linux Foundation in 2021, making KrakenD the first enterprise-grade API gateway to embrace open governance. Lura continues to operate as a Linux Foundation project. [Discover the Lura Project](https://luraproject.org/).
+
+### Access the Source Code
+
+Explore the Community Edition repository, review implementation details, and follow development activity directly on GitHub.
+
+[Explore the KrakenD Community Edition repository »](https://github.com/krakend/krakend-ce)
+
+### Contribute to KrakenD
+
+Report issues, propose improvements, contribute code, and share feedback with the open source community.
+
+[Explore community issues and contributions »](https://github.com/krakend/krakend-ce/issues)
+
+Quick Start
+
+## Build Your First API Gateway Endpoint
+
+Start with a single configuration file and connect two backend services through one public API endpoint. Imagine your application needs product details from a catalog service and stock availability from an inventory service.
+
+Step 1
+
+### Install KrakenD Community Edition
+
+Download the appropriate binary for your environment or use the official Docker image.
+
+[View installation instructions](https://www.krakend.io/docs/overview/installing/)
+
+Step 2
+
+### Define Your API Endpoint
+
+Create a file named `krakend.json`. It assumes two JSON backend services are accessible on ports 9001 and 9002 from the gateway.
+
+```
+{
+  "version": 4,
+  "endpoints": [
+    {
+      "endpoint": "/store/{id}",
+      "backend": [
+        {
+          "host": ["http://localhost:9001"],
+          "url_pattern": "/products/{id}",
+          "group": "product",
+          "allow": ["name", "price"]
+        },
+        {
+          "host": ["http://localhost:9002"],
+          "url_pattern": "/stock/{id}",
+          "group": "inventory",
+          "allow": ["available"]
+        }
+      ]
+    }
+  ]
+}
+```
+
+Step 3
+
+### Start the Gateway
+
+Run KrakenD with your configuration file.
+
+```
+krakend run -c krakend.json
+```
+
+With both backend services running, request the new endpoint.
+
+```
+curl http://localhost:8080/store/42
+```
+
+Step 4
+
+### Receive One Aggregated Response
+
+Given matching backend data, the application receives a combined JSON response like this.
+
+```
+{
+  "product": {
+    "name": "Wireless headphones",
+    "price": 89.99
+  },
+  "inventory": {
+    "available": true
+  }
+}
+```
+
+The client makes one request. KrakenD retrieves data from both services, filters the response fields, and groups the results into a single response.
+
+[Try the KrakenD Playground](https://www.krakend.io/docs/overview/playground/)
+
+Open Source Landscape
+
+## How Open Source API Gateways Compare
+
+How Open Source API Gateways Compare
+
+Open source edition
+
+KrakenD CE
+
+Kong OSS
+
+Tyk OSS
+
+License
+
+Tyk keeps its Enterprise code in the same repository, under a commercial license.
+
+Apache 2.0 Apache 2.0 MPL 2.0
+
+Language
+
+Go Lua on NGINX Go
+
+Runs without a database or Redis
+
+Kong can run without a database, but then its Admin API is read-only and some plugins don't work. Tyk requires Redis in production.
+
+ With limitations Free Kubernetes operator or controller
+
+KrakenD deploys with standard manifests and needs no operator. Kong's Ingress Controller is Apache 2.0. Tyk OSS also deploys with standard manifests, but Tyk Operator needs a paid license since October 2024.
+
+Not needed  Examples of paid-only features
+
+AI Gateway, WebSockets, Go plugins OpenID Connect, Rate Limiting Advanced Dashboard, Developer Portal, Operator
+
+- [Full KrakenD vs Kong comparison »](https://www.krakend.io/krakend-vs-kong/)
+- [Full KrakenD vs Tyk comparison »](https://www.krakend.io/krakend-vs-tyk/)
+
+Sources are each project's license file and official documentation, checked in October 2026.
+
+Product Editions
+
+## Is KrakenD Community Edition Right for You?
+
+Choose the edition that matches the capabilities your applications and infrastructure require.
+
+Free and open source
+
+### Choose Community Edition
+
+Build and operate APIs with a free, open source gateway.
+
+- You want to run the gateway on your own infrastructure.
+- You need API aggregation and response transformation.
+- You use JWT authentication and standard traffic controls.
+- You manage configuration through GitOps workflows.
+- Your team operates and maintains the deployment.
+
+[Download Community Edition](https://www.krakend.io/download/)
+
+Advanced capabilities and support
+
+### Consider Enterprise Edition
+
+Extend your gateway with advanced capabilities and professional support.
+
+- You require advanced routing and security policies.
+- You need distributed rate limiting and persistent quotas.
+- You require additional protocol integrations.
+- You need custom Go plugins or contractual support.
+
+[Explore KrakenD Enterprise](https://www.krakend.io/enterprise/) · [Compare all Community and Enterprise features](https://www.krakend.io/features/)
+
+For LLM routing, prompt security and the full MCP features, see [KrakenD AI Gateway](https://www.krakend.io/ai-gateway/), a separate product.
+
+Frequently Asked Questions
+
+## KrakenD Community Edition FAQs
+
+1\. What is KrakenD Community Edition?
+
+KrakenD Community Edition is a free, open source API gateway that connects applications with backend services. It provides API routing, authentication, aggregation, data transformation, traffic management, and observability through a self-hosted deployment.
+
+2\. Is KrakenD API Gateway free?
+
+Yes. KrakenD Community Edition is free for personal, commercial, and production use. You can download and operate the gateway without per-request fees. You remain responsible for the infrastructure and resources used to run your deployment.
+
+3\. Does KrakenD require a database or external dependencies?
+
+KrakenD Community Edition requires no central database for core gateway operations. Each instance loads its configuration locally and processes requests independently. Optional integrations can connect to external systems such as identity providers, messaging services, and telemetry collectors.
+
+4\. Can I use KrakenD Community Edition in production?
+
+Yes. Community Edition supports production API workloads. You can deploy multiple instances behind a load balancer, configure authentication and rate limits, and monitor gateway traffic using OpenTelemetry.
+
+5\. Can I run KrakenD Community Edition on Kubernetes?
+
+Yes. Deploy KrakenD using its container image, provide your gateway configuration, and scale replicas according to traffic requirements. The [stateless architecture](https://www.krakend.io/blog/benefits-of-stateless-api-gateway/) allows each replica to process requests independently.
+
+6\. Can KrakenD combine multiple microservice responses?
+
+Yes. KrakenD can call several backend services concurrently, filter their response fields, and return a single aggregated response. This supports [Backend for Frontend](https://www.krakend.io/docs/design/backend-for-frontend/) architectures and helps reduce the number of requests made by client applications.
+
+7\. Does KrakenD Community Edition include AI Gateway features?
+
+Community Edition supports conventional API proxying, including basic MCP Gateway proxying to your existing MCP servers. Dedicated AI capabilities, including multi-provider LLM routing through AI Router, Prompt Guard, token budgets, semantic caching, and the MCP Server, are available through [KrakenD AI Gateway](https://www.krakend.io/ai-gateway/), a separate product.
+
+8\. Can I upgrade from Community to Enterprise?
+
+Yes. Install KrakenD Enterprise at the same version as your Community Edition, add the LICENSE file, and start the Enterprise server. Your existing Community configuration works without changes. See [switching to Community or Enterprise](https://www.krakend.io/docs/enterprise/faq/switch-versions/).
+
+## Download Your Free Open Source API Gateway
+
+Build your first endpoint, connect your backend services, and run KrakenD Community Edition on your own infrastructure. Start with a local deployment and use the same declarative configuration workflow as your APIs grow.
+
+[Download KrakenD Community Edition](https://www.krakend.io/download/)    [Read the Community Edition Documentation](https://www.krakend.io/docs/overview/)
 
 
 

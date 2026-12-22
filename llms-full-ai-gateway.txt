@@ -5,7 +5,7 @@ KrakenD: AI Gateway
 # Self-Hosted AI Gateway for APIs, LLMs & MCP
 
 KrakenD AI Gateway brings API management capabilities, LLM routing, AI security, token governance, and MCP integration into a single, self-hosted gateway.  
-Deploy AI workloads on your infrastructure, connect multiple model providers, and enforce access and usage policies without introducing a separate AI gateway product into your architecture.
+Deploy AI workloads on your infrastructure, connect multiple model providers, and enforce access and usage policies without adding a second gateway to your architecture.
 
 [Request an AI Gateway Demo](https://www.krakend.io/contact-sales/)    [Read the docs](https://www.krakend.io/docs/enterprise/ai-gateway/#content)
 
@@ -171,9 +171,9 @@ MCP Server
 
 ## MCP Server: Connect AI Agents to Existing APIs
 
-Model Context Protocol (MCP) standardizes how AI applications and agents interact with tools and external services. KrakenD Enterprise AI Gateway includes an MCP Server that exposes existing backend functionality as tools for compatible AI agents, for example approved customer-record lookups or internal inventory operations, without those backends implementing MCP themselves.
+Model Context Protocol (MCP) standardizes how AI applications and agents interact with tools and external services. KrakenD AI Gateway includes an MCP Server that exposes existing backend functionality as tools for compatible AI agents, for example approved customer-record lookups or internal inventory operations, without those backends implementing MCP themselves.
 
-KrakenD also supports an [MCP Gateway](https://www.krakend.io/docs/ai-gateway/mcp-gateway/) pattern for forwarding requests to existing third-party MCP servers. MCP Server is an Enterprise capability; basic MCP Gateway proxying is also available in the Community Edition.
+KrakenD also supports an [MCP Gateway](https://www.krakend.io/docs/ai-gateway/mcp-gateway/) pattern for forwarding requests to existing third-party MCP servers. Community Edition does this basic proxying too; the MCP Server and the full MCP features are part of KrakenD AI Gateway.
 
 [Learn More About the MCP Server](https://www.krakend.io/mcp-server/)
 
@@ -335,21 +335,21 @@ OpenTelemetry metrics and traces, token usage included, go to the observability 
 
 Editions
 
-## Community Edition vs. Enterprise AI Gateway
+## Community Edition vs. AI Gateway
 
-KrakenD offers both an open source API Gateway and a commercially licensed Enterprise platform.
+KrakenD offers an open source API Gateway and a separate, commercially licensed AI Gateway.
 
 Free and open source
 
 ### KrakenD Community Edition
 
-The free, open source API Gateway. It supports core API gateway functionality, conventional API proxying, and basic MCP Gateway proxying.
+The free, open source API Gateway. It supports core API gateway functionality, conventional API proxying, and basic MCP Gateway proxying to existing MCP servers.
 
 [Explore KrakenD Community Edition »](https://www.krakend.io/open-source/)
 
 Commercially licensed
 
-### KrakenD Enterprise AI Gateway
+### KrakenD AI Gateway
 
 The AI capabilities on this page: AI provider integrations, AI Router, Prompt Guard, AI governance, and MCP Server, subject to the license entitlements. The AI Gateway is not an independently licensed open source product.
 
@@ -392,7 +392,7 @@ AI Gateway FAQ
 
 1\. Is KrakenD AI Gateway open source?
 
-KrakenD Community Edition is open source, but the specialized AI Gateway capabilities described on this page belong to KrakenD Enterprise and require the appropriate license entitlements. Basic API proxying and MCP Gateway proxying are available in Community Edition.
+No. KrakenD Community Edition is open source, but KrakenD AI Gateway is a separate, commercially licensed product. It runs on the same self-hosted gateway binary as KrakenD Enterprise.
 
 2\. Can KrakenD AI Gateway run on-premises?
 
@@ -404,11 +404,11 @@ KrakenD supports rate limiting and persistent quotas for controlling consumption
 
 4\. What is the difference between MCP Server and MCP Gateway?
 
-MCP Server exposes configured backend operations as tools for compatible AI agents. MCP Gateway proxies communication to an existing MCP server. KrakenD MCP Server is an Enterprise capability, while basic MCP Gateway proxying is available in Community and Enterprise.
+MCP Server exposes configured backend operations as tools for compatible AI agents. MCP Gateway proxies communication to an existing MCP server. Community Edition does this basic proxying; the MCP Server and the full MCP features are part of KrakenD AI Gateway.
 
 ## Run APIs and AI Workloads Through One Gateway
 
-Bring LLM routing, security policies, token governance, and MCP tools into your existing API infrastructure with KrakenD Enterprise AI Gateway.
+Bring LLM routing, security policies, token governance, and MCP tools into your existing API infrastructure with KrakenD AI Gateway.
 
 [Request an AI Gateway Demo](https://www.krakend.io/contact-sales/)    [Read the docs](https://www.krakend.io/docs/enterprise/ai-gateway/#content)
 
