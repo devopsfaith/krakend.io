@@ -12,7 +12,7 @@
 
 ## Products
 - [Free Open Source API Gateway: Community Edition](https://www.krakend.io/open-source/): Download KrakenD Community Edition, a free open source API gateway for aggregation, transformation, security and GitOps. Self-hosted, stateless, no database.
-- [Enterprise API Gateway for Security & Compliance](https://www.krakend.io/enterprise/): Enterprise-grade API gateway with SSO, RBAC, security policies, quotas, and analytics. Predictable pricing, dedicated support, and seamless migration.
+- [Enterprise API Gateway for Security & Scale](https://www.krakend.io/enterprise/): Deploy KrakenD Enterprise, a self-hosted API gateway with advanced access controls, traffic management, and declarative configuration.
 - [AI Gateway for APIs, LLMs & MCP](https://www.krakend.io/ai-gateway/): Route, secure, and govern LLM and API traffic with KrakenD AI Gateway. Use a unified gateway for multiple AI providers and MCP.
 - [MCP Server for APIs: Expose Your APIs as AI Agent Tools](https://www.krakend.io/mcp-server/): KrakenD's built-in MCP Server exposes your existing APIs as tools for AI agents, with auth, rate limiting and governance already in place. No new infrastructure.
 - [API Gateway Features: Open Source vs Enterprise](https://www.krakend.io/features/): Compare KrakenD Community and Enterprise features, from JWT validation and rate limiting to Enterprise AI routing and governance.

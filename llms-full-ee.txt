@@ -1,122 +1,467 @@
 
-# [Enterprise API Gateway for Security & Compliance](https://www.krakend.io/enterprise/)
-Krakend Enterprise Edition
+# [Enterprise API Gateway for Security & Scale](https://www.krakend.io/enterprise/)
+KrakenD Enterprise Edition
 
-# Engineered for Performance, Priced for Growth.
+# Enterprise API Gateway for Security and Scale
 
-The preferred API Gateway for tech teams and CFOs alike. Top industry giants rely on KrakenD. Join them and experience unparalleled performance and reliability.
+KrakenD Enterprise is a self-hosted API gateway for organizations that need advanced security, traffic management, API governance, and direct engineering support.
 
-[Book an Enterprise Demo](https://www.krakend.io/contact-sales/)
+[Request an Enterprise Demo](https://www.krakend.io/contact-sales/)
 
 Trusted by industry leaders
 
 Top industry giants and governments rely on KrakenD. Join them and experience unparalleled performance and reliability. Trusted by Innovators, Industry Leaders and Governments Around the World.
 
-Expertise at Your Fingertips.
+Why KrakenD Enterprise
 
-## Best Service & Support from the Core Engineers
+Connect distributed services, enforce access policies, and scale your API infrastructure across cloud, hybrid, and on-premises environments. Grow your business with unlimited APIs and requests, predictable pricing, and support from the engineers who build KrakenD.
 
-Get direct assistance from the creators of KrakenD. No support staff, just direct help from the experts. Enjoy tailored training, professional services, and hands-on onboarding.
+### One API Gateway for Enterprise Applications
 
-Fortified Protection
+Manage public, internal, and partner APIs through a single [gateway architecture](https://www.krakend.io/blog/importance-of-api-gateway-modern-services-architecture/). Give engineering teams consistent controls for security, connectivity, traffic management, and deployment.
 
-## Enterprise-Level Security
+### Advanced API Security
 
-Benefit from FIPS compliance, robust security policies, or multiple identity providers. Ensure your APIs are secure and compliant with industry standards, and get bug fixes released quickly and safely.
+Enforce authentication, authorization, and fine-grained security policies across applications and backend services.
 
-Peak Performance, Predictable Pricing.
+### Predictable Pricing
 
-## Best Performance at an Unbeatable Price
+Launch new APIs and handle growing request volumes without increasing your gateway fees based on traffic.
 
-Achieve top-tier performance with a stable pricing model that isn't linked to the number of APIs or throughput. Enjoy easy-to-predict costs and exceptional value.
+### Direct Engineering Support
 
-### Save Time & Costs
+Work directly with KrakenD core developers to resolve technical issues and improve your implementation.
 
-Focus on your core business while KrakenD saves your developers valuable time with OpenAPI, Postman, E2E, and Wildcard support.
+### Self-Hosted Deployment
 
-### No Vendor Lock-In and Operational Simplicity
+Run KrakenD within your own infrastructure and control where API traffic is processed.
 
-Enjoy the most lightweight solution that's easy to integrate with your stack. Avoid the pitfalls of vendor lock-in from other monolithic platforms.
+### Horizontal Scalability
 
-### Advanced Transformations
+Scale independent gateway instances without maintaining a central configuration database.
 
-Elevate your API manipulations with advanced transformations. Use JMESPath for simplicity or leverage full request and response manipulations with ease.
+### Enterprise Connectivity
 
-### Easy Data and Privacy Compliance
+Connect microservices, legacy applications, messaging systems, and cloud services through a consistent API interface.
 
-Keep everything within your infrastructure, eliminating data transfer and privacy concerns. This is ideal for heavily regulated industries like finance, health, or government.
+### No Vendor Lock-In
 
-### Additional Connectivity
+Built on the [Lura Project](https://luraproject.org/), the open source core hosted by the Linux Foundation. Your declarative configuration moves between Community and Enterprise without changes.
 
-Expose gRPC or WebSockets easily; convert legacy SOAP services into modern JSON APIs with minimal configuration, leveraging the full capabilities of the KrakenD API Gateway.
+Enterprise Capabilities
 
-### Extend and Customize to Your Needs
+## Control API Access, Traffic, and Integration
 
-Implement custom logic and extend KrakenD's out-of-the-box capabilities with a powerful plugins system, making it truly adaptable to your requirements.
+KrakenD Enterprise extends the core API Gateway with advanced security, routing, transformation, connectivity, and governance capabilities.
 
-## Professional support from KrakenD engineers
+Define how applications access services, how requests reach backend systems, and how API consumers receive data.
 
-Get commercial support from the KrakenD Team and get a dedicated success engineer for your company. Chat or talk directly to us when you need it.
+Authentication and Authorization
 
-[Commercial Support](https://www.krakend.io/contact-sales/)
+## Centralize Authentication and Authorization
 
-## Plus, access to all our engineering services
+Manage API access across employees, customers, partners, and applications using your existing identity infrastructure.
 
-Services driven by engineers who are used to heavy-traffic and complex scenarios
+Apply different authorization rules to individual endpoints and evaluate access conditions before forwarding requests.
 
-### Ecosystem Advice
+[Explore Enterprise Security Policies](https://www.krakend.io/docs/enterprise/security-policies/)
 
-The gateway does not live alone in the world. Let us help you implement KrakenD integrated with other software and understand its internals.
+### Multiple identity providers
 
-### Support by Creators
+Validate JWTs from multiple identity providers.
 
-Whenever you have a question or a problem, you get a response and follow-ups from a core KrakenD developer.
+### API keys
 
-### Plugin Development
+Authenticate API consumers using API keys.
 
-Do you need a feature that is not out of the box? Our team can code it for you or, if you prefer, provide a starter and guide you through the process.
+### Security policies
 
-### SRE & Operations
+Enforce fine-grained security policies.
 
-SREs design scalable API Gateway systems, configuring clusters for deployment across various environments.
+### IP filtering
 
-### Training & Certification
+Restrict access by IP address.
 
-Self-paced training with videos, examples, and certification to make your team fully autonomous.
+Traffic Management
 
-### Guide by Example
+## Enforce API Rate Limits and Usage Quotas
 
-When you face an issue and don't know how to achieve something with KrakenD, our team submits working code examples that solve what you want to do.
+Protect backend capacity and control how applications, customers, and business units consume your APIs.
 
-### Code Reviews and Configuration Audit
+Rate limits control request frequency. Persistent quotas track accumulated consumption over defined periods.
 
-Get onboard KrakenD core contributors to go through your configurations and audit what you did.
+### Service and endpoint limits
 
-### Best Practices
+Apply service-level and endpoint rate limits.
 
-Whether you are looking to convert the monolith into microservices or considering the best configuration, our engineering team is available to discuss this.
+### Consumer groups
 
-### Security Fixes and Updates
+Set different limits for consumer groups.
 
-KrakenD Enterprise is a live product that receives security fixes and updates as the security space evolves.
+### Shared counters
 
-### Onboarding Assistance
+Share rate-limit counters across gateway instances.
 
-Get our help when it's most needed. Organize hands-on onboarding with engineers for product setup, code reviews, and deployment support.
+### Persistent quotas
 
-### Performance Optimization
+Enforce persistent usage quotas with Redis.
 
-Engineers help optimize API gateway performance, ensuring it handles high traffic efficiently.
+Routing
 
-### Architecture Review
+## Route Requests Using Business Rules
 
-Review of the client's architecture to ensure optimal use of KrakenD and adherence to best practices.
+Direct incoming requests to different [backends](https://www.krakend.io/docs/backends/) according to request attributes, authenticated identities, and configurable policies.
+
+For example, route existing customers to a legacy service while progressively introducing a new backend for selected applications.
+
+### Conditional routing
+
+Select backends through conditional routing.
+
+### Dynamic routes
+
+Configure dynamic routes and wildcard endpoints.
+
+### URL rewriting
+
+Rewrite upstream URLs.
+
+### Fallbacks
+
+Define fallback strategies for backend failures.
+
+Data Transformation
+
+## Transform and Aggregate API Responses
+
+Give applications the data they need while preserving existing backend interfaces.
+
+Combine information from multiple services, create client-specific responses, and transform complex payloads through declarative configuration.
+
+### Aggregation
+
+Aggregate responses from multiple backend services.
+
+### JMESPath
+
+Transform JSON payloads with [JMESPath](https://www.krakend.io/docs/enterprise/endpoints/jmespath/).
+
+### Go templates
+
+Generate request and response bodies with Go templates.
+
+### JSON Schema
+
+Validate responses against [JSON Schema](https://www.krakend.io/docs/enterprise/endpoints/response-schema-validator/).
+
+Connectivity
+
+## Connect Modern Applications and Legacy Systems
+
+Expose existing business services through APIs that modern applications can consume.
+
+KrakenD Enterprise supports heterogeneous environments where REST APIs, legacy protocols, and event-driven services coexist.
+
+### gRPC
+
+Expose and consume gRPC services.
+
+### SOAP to JSON
+
+Convert SOAP services into JSON APIs.
+
+### WebSockets
+
+Manage WebSocket connections.
+
+### Event streams
+
+Stream and transform event-based responses.
+
+Extensibility
+
+## Extend Your Gateway With Custom Logic
+
+Implement organization-specific requirements through custom Go plugins and enterprise development tools.
+
+Integrate proprietary authentication systems, internal services, and specialized request-processing workflows.
+
+Save developer time by importing and exporting [OpenAPI](https://www.krakend.io/docs/enterprise/developer/openapi/) definitions and generating [Postman](https://www.krakend.io/docs/enterprise/developer/postman/) collections from your configuration.
+
+### Go plugins
+
+Develop and deploy custom Go plugins.
+
+### Server and client
+
+Extend HTTP server and client behavior.
+
+### Programmatic changes
+
+Modify requests and responses programmatically.
+
+### Integration testing
+
+Automate end-to-end integration testing.
 
 ## Enterprise or Open-source?
 
 Check the comparison matrix to understand the differences between using [KrakenD Community Edition](https://www.krakend.io/open-source/) (open source) or KrakenD Enterprise Edition
 
-[Comparison Matrix](https://www.krakend.io/features/)
+[Compare All KrakenD Gateway Features](https://www.krakend.io/features/)
+
+Security and Compliance
+
+## Enterprise API Security for Regulated Environments
+
+KrakenD Enterprise helps organizations enforce API security policies, protect data in transit, and maintain control over their deployment environment, which suits regulated industries such as finance, healthcare, and government.
+
+Security teams can define access restrictions, inspect requests, configure transport security, and monitor gateway activity within their existing infrastructure.
+
+KrakenD Enterprise is a live product that receives security fixes and updates as the security space evolves.
+
+[Review FIPS 140-3 Requirements](https://www.krakend.io/docs/enterprise/security/fips-140/)
+
+### FIPS 140-3 Cryptographic Mode
+
+Enable a dedicated cryptographic operating mode to address specific FIPS 140-3 requirements for protecting data in transit. Organizations can incorporate this capability into their broader security and compliance assessments.
+
+### Identity-Based Access Control
+
+Integrate identity providers, validate access tokens, and enforce authorization policies according to user identities, roles, and application requirements.
+
+### Monitoring and Auditability
+
+Collect gateway metrics, distributed traces, and configurable access logs. Connect operational data to your existing monitoring and security infrastructure.
+
+### Independent Security Assessment
+
+KrakenD has completed a SOC 2 Type II audit covering organizational controls within the scope of the assessment. Review security documentation and request supporting evidence through the [KrakenD Trust Center](https://trust.krakend.io/).
+
+Infrastructure and Performance
+
+## Scale a Self-Hosted Enterprise API Gateway
+
+KrakenD uses a [stateless architecture](https://www.krakend.io/blog/benefits-of-stateless-api-gateway/) that allows gateway instances to process requests independently without a central configuration database.
+
+Deploy additional instances as traffic grows, manage configurations through Git, and automate releases through your existing CI/CD pipelines.
+
+Evaluate throughput, latency, and resource consumption using KrakenD's published testing environments and methodologies.
+
+[Explore API Gateway Benchmarks](https://www.krakend.io/docs/enterprise/benchmarks/)
+
+### Kubernetes and VMs
+
+Deploy on Kubernetes, containers, and virtual machines.
+
+### Private and on-premises
+
+Operate across private clouds and on-premises environments.
+
+### Declarative configuration
+
+Manage infrastructure through declarative configuration.
+
+### Horizontal scaling
+
+Scale horizontally behind your existing load balancer.
+
+Enterprise AI
+
+## Extend API Governance to AI Applications
+
+Manage APIs, large language models, and AI agent interactions through the same gateway infrastructure.
+
+KrakenD [AI Gateway](https://www.krakend.io/ai-gateway/) is a separate product that runs on the same self-hosted gateway. It adds dedicated controls for model selection, prompt security, token consumption, and Model Context Protocol (MCP) integration.
+
+[Explore KrakenD AI Gateway](https://www.krakend.io/ai-gateway/)
+
+### LLM routing
+
+Route requests across multiple LLM providers.
+
+### Prompt Guard
+
+Inspect incoming prompts with Prompt Guard.
+
+### Token budgets
+
+Monitor token consumption and enforce budgets.
+
+### MCP tools
+
+Expose existing API operations as MCP tools.
+
+Professional Support
+
+## Work Directly With KrakenD Core Engineers
+
+No support desk in between: KrakenD Enterprise gives your team direct access to the engineers who develop the API gateway.
+
+Get assistance with architecture decisions, implementation challenges, production incidents, and performance optimization.
+
+[Explore Professional Support](https://www.krakend.io/support/)
+
+### Dedicated Success Engineer
+
+Work with a technical contact who understands your deployment and helps coordinate your organization's engineering requirements.
+
+### Support Coverage and SLAs
+
+Open support tickets 24/7, all year round. KrakenD engineers work across time zones in the Americas, EMEA, and APAC, and your service agreement defines coverage and response times.
+
+### Hands-On Onboarding
+
+Review your architecture with KrakenD engineers, configure your initial deployment, and prepare your team for production operations.
+
+### Technical Troubleshooting
+
+Investigate gateway behavior with core developers and receive practical configuration examples tailored to your implementation.
+
+Engineering Services
+
+## Expert Assistance From Architecture to Production
+
+Access specialized engineering services throughout the lifecycle of your API infrastructure.
+
+### Architecture Consulting
+
+Review how KrakenD integrates with your microservices, identity providers, load balancers, messaging platforms, and monitoring systems.
+
+### Configuration Reviews and Audits
+
+Have KrakenD engineers examine your configuration and identify opportunities to improve security, maintainability, and request processing.
+
+### Performance Optimization
+
+Investigate latency, connection behavior, resource utilization, and backend interactions under representative workloads.
+
+### Custom Plugin Development
+
+Work with KrakenD developers to implement specialized integrations and gateway behavior for your business requirements.
+
+### Site Reliability and Operations
+
+Get technical assistance designing scalable deployments, configuring gateway clusters, and integrating KrakenD into your operational environment.
+
+### Training and Certification
+
+Develop internal expertise through technical training, practical configuration examples, and certification resources for your engineering teams.
+
+Predictable Pricing
+
+## How KrakenD Enterprise Pricing Works
+
+Top-tier performance at a stable price, for tech teams and CFOs alike. KrakenD Enterprise offers flat, predictable pricing with unlimited APIs and requests.
+
+Your gateway pricing is independent of request volume, API count, and throughput.
+
+### Unlimited APIs
+
+Publish additional endpoints, launch new services, and expand your API portfolio without per-API charges.
+
+### Unlimited Requests
+
+Handle increasing traffic and seasonal demand without accumulating per-request gateway fees.
+
+### Predictable Gateway Costs
+
+Plan your gateway expenditure without forecasting the exact number of API requests your applications will generate.
+
+Share your deployment architecture, security requirements, and support expectations with our team to receive a commercial proposal.
+
+[Request KrakenD Enterprise Pricing](https://www.krakend.io/contact-sales/)
+
+## KrakenD Enterprise in Production
+
+**Showpo reduced backend load by approximately 40%.**
+
+Showpo deployed KrakenD Enterprise as a [Backend for Frontend](https://www.krakend.io/docs/design/backend-for-frontend/) during its migration to a headless ecommerce architecture. Caching repeated requests at the gateway cut backend load by about 40%, and shipping the configuration and license in a Docker image gave it zero-downtime deployments.
+
+“
+
+The major benefit with KrakenD has been having a single, scalable gateway. It connects to all our backend microservices, handles caching, and significantly reduces the load on our internal systems.
+
+”
+
+**Showpo engineering team**
+
+[Read the Case Study »](https://www.krakend.io/case-study/showpo/)
+
+**Paribu centralized API governance across engineering teams.**
+
+Backend teams manage their endpoint configurations through pull requests, automated checks, and code ownership rules, while the platform team maintains shared templates.
+
+“
+
+We didn't want the platform team to become a bottleneck. The goal was to centralize the guardrails, not the ownership.
+
+”
+
+**Anıl Küçükrecep** Head of Technology, Paribu
+
+[Read the Case Study »](https://www.krakend.io/case-study/paribu/)
+
+Enterprise Overview
+
+## What Does KrakenD Enterprise Include?
+
+KrakenD Enterprise combines advanced gateway capabilities with professional support and access to specialized engineering services.
+
+### API Gateway Capabilities
+
+- Advanced authentication and security policies.
+- Conditional routing and fallback strategies.
+- Distributed rate limiting and persistent quotas.
+- Advanced data transformation and aggregation.
+- Enterprise protocol integrations.
+- Custom Go plugins and development tools.
+- Extended logging and observability controls.
+
+### Engineering and Operational Support
+
+- Direct access to KrakenD core engineers.
+- Dedicated customer success assistance.
+- Professional support and SLAs.
+- Technical onboarding and implementation guidance.
+- Access to configuration and architecture reviews.
+- Performance optimization services.
+- Training and certification resources.
+- Security fixes and product updates.
+
+Frequently Asked Questions
+
+## KrakenD Enterprise FAQs
+
+1\. What is KrakenD Enterprise?
+
+KrakenD Enterprise is a self-hosted API gateway that provides advanced security, routing, connectivity, traffic management, and API governance. It extends KrakenD Community Edition with additional gateway capabilities, professional engineering support, and service-level agreements.
+
+2\. How much does KrakenD Enterprise cost?
+
+KrakenD Enterprise uses a flat pricing model with unlimited APIs and requests. Pricing is independent of request volume and throughput. The KrakenD team provides a commercial proposal based on your organization's requirements.
+
+3\. What support does KrakenD Enterprise include?
+
+Enterprise customers receive professional assistance from KrakenD core engineers and access to a dedicated success engineer. Available services include technical onboarding, troubleshooting, configuration reviews, and implementation guidance. The service agreement defines support coverage and response commitments.
+
+4\. Can KrakenD Enterprise run on-premises?
+
+Yes. KrakenD Enterprise runs on-premises, in private clouds, on Kubernetes, and across hybrid environments. Your organization controls where the gateway runs, how it connects to backend services, and how configuration changes are deployed.
+
+5\. Does KrakenD Enterprise support FIPS 140-3?
+
+Yes. KrakenD Enterprise provides a configurable FIPS 140-3 cryptographic operating mode for protecting data in transit. This capability helps organizations address specific cryptographic requirements within their broader security and compliance framework.
+
+6\. Can I upgrade from KrakenD Community to Enterprise?
+
+Yes. Install KrakenD Enterprise at the same version as your Community Edition, add the LICENSE file to your project, and start the Enterprise server. Your existing Community configuration works without changes. [View the edition upgrade instructions](https://www.krakend.io/docs/enterprise/faq/switch-versions/).
+
+## Discuss Your API Architecture With KrakenD Engineers
+
+Bring your architecture, integration challenges, and operational requirements to a personalized demonstration. Our team will help you identify the gateway capabilities and engineering services that fit your organization.
+
+[Request an Enterprise Demo](https://www.krakend.io/contact-sales/)
 
 
 
