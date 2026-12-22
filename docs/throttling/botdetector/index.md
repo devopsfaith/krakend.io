@@ -51,7 +51,7 @@ Defaults to `[]`
 
 ##### [`cache_size`](https://www.krakend.io/docs/throttling/botdetector/#cache_size "Click to copy link to cache_size") integer
 
-Size of the LRU cache that helps speed the bot detection. The size is the mumber of users agents that you want to keep in memory.
+Size of the LRU cache that helps speed up bot detection. The size is the number of user agents that you want to keep in memory.
 
 Example: `1000`
 
