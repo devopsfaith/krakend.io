@@ -167,7 +167,7 @@ Build your plugin 
 
 ```
 $docker run -it -v "$PWD:/app" -w /app \
-krakend/builder-ee:3.0.7 \
+krakend/builder-ee:3.0.8 \
 go build -buildmode=plugin -o krakend-client-example.so .
 ```
 

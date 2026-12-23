@@ -34,7 +34,7 @@ $krakend audit --help
 ▐███  ╙███▄▐███   ╙█████████M║██▌  ╙███▄`▀███████╨ ███▌   ███H █████████▀
                      ``                     `'`
 
-Version: 3.0.7
+Version: 3.0.8
 
 Audits a KrakenD configuration.
 

@@ -29,7 +29,7 @@ $krakend generate config2dot -h
 ▐███  ╙███▄▐███   ╙█████████M║██▌  ╙███▄`▀███████╨ ███▌   ███H █████████▀
                      ``                     `'`
 
-Version: 3.0.7
+Version: 3.0.8
 
 Generates a DOT graph from your KrakenD configuration.
 Usage:

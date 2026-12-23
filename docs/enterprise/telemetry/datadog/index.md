@@ -107,7 +107,7 @@ Here’s an example of how to run the Datadog agent together with KrakenD in a d
 version: '3'
 services:
   krakend:
-    image: krakend/krakend-ee:3.0.7
+    image: krakend/krakend-ee:3.0.8
     volumes:
       - "./:/etc/krakend"
     command: ["run", "-c", "krakend.json"]

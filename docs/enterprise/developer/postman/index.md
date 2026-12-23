@@ -29,7 +29,7 @@ $krakend generate postman -h
 ▐███  ╙███▄▐███   ╙█████████M║██▌  ╙███▄`▀███████╨ ███▌   ███H █████████▀
                      ``                     `'`
 
-Version: 3.0.7
+Version: 3.0.8
 Generates the Postman descriptor for the gateway based on the configuration file.
 Usage:
   krakend generate postman [flags]

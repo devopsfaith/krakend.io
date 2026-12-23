@@ -28,7 +28,7 @@ $krakend report --help
 ▐███  ╙███▄▐███   ╙█████████M║██▌  ╙███▄`▀███████╨ ███▌   ███H █████████▀
                      ``                     `'`
 
-Version: 3.0.7
+Version: 3.0.8
 
 Generates a report package file to share with the KrakenD support team.
 

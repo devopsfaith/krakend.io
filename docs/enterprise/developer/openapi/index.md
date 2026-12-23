@@ -30,7 +30,7 @@ $krakend openapi export -h
 ▐███  ╙███▄▐███   ╙█████████M║██▌  ╙███▄`▀███████╨ ███▌   ███H █████████▀
                      ``                     `'`
 
-Version: 3.0.7
+Version: 3.0.8
 
 Generates the OpenAPI descriptor for the gateway based on the configuration file.
 
@@ -101,7 +101,7 @@ $krakend openapi import -h
 ▐███  ╙███▄▐███   ╙█████████M║██▌  ╙███▄`▀███████╨ ███▌   ███H █████████▀
                      ``                     `'`
 
-Version: 3.0.7
+Version: 3.0.8
 
 Generates a KrakenD configuration from your OpenAPI specification.
 
